@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>St. Urael Internal Medicine Specialty Clinic | Your Health... Our Mission</title>
+  <meta
+    name="description"
+    content="St. Urael Medical Service PLC — 24/7 Internal Medicine Specialty Clinic in Addis Ababa beside Rwanda Embassy. 4D Ultrasound, <10-second DRX Digital X-Ray, and senior specialists."
+  />
+
+  <!-- Formal Corporate Fonts: Montserrat & Inter + Noto Sans Ethiopic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            editorial: ['"Montserrat"', '"Noto Sans Ethiopic"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', '"Noto Sans Ethiopic"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            clinic: {
+              teal: '#0F3D3E',
+              tealDeep: '#092627',
+              gold: '#C9AE74',
+              goldDark: '#B89B5E',
+              ivory: '#FAF9F6',
+              obsidian: '#0B1110'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --text-primary: #182221;
+      --text-muted: #4A5568;
+      --border-hairline: rgba(15, 61, 62, 0.12);
+    }
+
+    html.dark {
+      --bg-page: #0B1110;
+      --bg-surface: #111917;
+      --text-primary: #F4F6F5;
+      --text-muted: #B8C2BF;
+      --border-hairline: rgba(201, 174, 116, 0.18);
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Noto Sans Ethiopic', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: 'Montserrat', 'Noto Sans Ethiopic', system-ui, sans-serif;
+    }
+
+    .hairline-border {
+      border-color: var(--border-hairline);
+    }
+
+    .porcelain-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 1.25rem;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .porcelain-surface:hover {
+      border-color: rgba(184, 155, 94, 0.45);
+      box-shadow: 0 20px 44px -26px rgba(15, 61, 62, 0.18);
+    }
+
+    /* Single-Line Upper Bar Navigation Links */
+    .top-nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      padding: 0.42rem 0.78rem;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      color: rgba(250, 249, 246, 0.88);
+      transition: all 0.25s ease;
+    }
+
+    .top-nav-link:hover {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .top-nav-link.is-active {
+      color: #FFFFFF;
+      background-color: rgba(201, 174, 116, 0.22);
+      border-color: rgba(201, 174, 116, 0.55);
+      font-weight: 600;
+    }
+
+    /* Mobile Vertical Mode Input Anti-Zoom */
+    html.mobile-vertical-mode input,
+    html.mobile-vertical-mode select,
+    html.mobile-vertical-mode textarea {
+      font-size: 16px !important;
+    }
+  </style>
+</head>
+
+<body id="top" class="selection:bg-[#0F3D3E] selection:text-[#FAF9F6]">
+
+  <!-- ===================================================================== -->
+  <!-- 1. PUBLIC CLINIC WEBSITE VIEW (#publicClinicView)                     -->
+  <!-- ===================================================================== -->
+  <div id="publicClinicView">
+
+    <!-- Always-On-Top Fixed Upper Bar Stack (Gradient Over Hero at Top, Frosted #0F3D3E on Scroll) -->
+    <div id="publicFixedTopBar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
+      <!-- Live Clinic Notice Banner (Synced from Manager Website) -->
+      <div id="publicClinicAnnouncementBar" class="hidden bg-[#082223] dark:bg-[#C9AE74] text-[#FAF9F6] dark:text-[#0B1110] text-xs font-medium py-2 px-4 text-center border-b border-white/10">
+        <span id="publicClinicAnnouncementText"></span>
+      </div>
+
+      <!-- Main Upper Navigation Bar (Always Visible While Scrolling) -->
+      <header id="publicMainHeader" class="bg-gradient-to-b from-[#0F3D3E] via-[#0F3D3E]/90 to-transparent transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+          <div class="h-20 py-3 flex items-center justify-between gap-3">
+
+            <!-- Left: Official St. Urael Circular Emblem + Wordmark -->
+            <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0 whitespace-nowrap">
+              <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white p-1 shadow-sm flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="50" cy="50" r="46" stroke="#0B4F9F" stroke-width="4.5" />
+                  <circle cx="50" cy="31" r="6.5" fill="#0B4F9F" />
+                  <circle cx="34" cy="37" r="5.5" fill="#0B4F9F" />
+                  <circle cx="66" cy="37" r="5.5" fill="#0B4F9F" />
+                  <path d="M24 54C28 45 40 45 44 54" stroke="#0B4F9F" stroke-width="5" stroke-linecap="round" />
+                  <path d="M56 54C60 45 72 45 76 54" stroke="#0B4F9F" stroke-width="5" stroke-linecap="round" />
+                  <path d="M40 50C44 41 56 41 60 50" stroke="#0B4F9F" stroke-width="5.5" stroke-linecap="round" />
+                  <path d="M20 62C36 74 64 74 80 62C66 82 34 82 20 62Z" fill="#0B4F9F" />
+                </svg>
+              </div>
+              <div class="leading-tight whitespace-nowrap">
+                <div class="font-editorial text-sm sm:text-base font-extrabold tracking-[0.04em] text-[#FAF9F6]">
+                  ST. URAEL
+                </div>
+                <div class="text-[10px] sm:text-[11px] font-medium text-[#FAF9F6]/85">
+                  Internal Medicine Specialty Clinic
+                </div>
+              </div>
+            </a>
+
+            <!-- Center: Single-Line Navigation Links (Zero Wrapping) -->
+            <nav aria-label="Primary Clinic Navigation" class="hidden xl:flex items-center gap-0.5 text-[12.5px] font-medium shrink-0">
+              <a href="#facility" onclick="setActiveNav('facility')" class="top-nav-link is-active" data-i18n="navFacility">Facility</a>
+              <a href="#specialties" onclick="setActiveNav('specialties')" class="top-nav-link" data-i18n="navSpecialties">Departments</a>
+              <a href="#doctors" onclick="setActiveNav('doctors')" class="top-nav-link" data-i18n="navDoctors">Doctors &amp; About</a>
+              <a href="#diagnostics" onclick="setActiveNav('diagnostics')" class="top-nav-link" data-i18n="navDiagnostics">Diagnostics</a>
+              <a href="#reviews" onclick="setActiveNav('reviews')" class="top-nav-link" data-i18n="navReviews">Reviews</a>
+              <a href="#location" onclick="setActiveNav('location')" class="top-nav-link" data-i18n="navLocation">Location</a>
+            </nav>
+
+            <!-- Right: Live EAT Clock + Controls Menu + Bell-Icon-Only Notification Button + Book CTA -->
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+
+              <!-- Addis Ababa Live Clock -->
+              <div class="hidden md:flex items-center gap-1.5 text-xs text-[#FAF9F6]/90 pr-2.5 border-r border-white/20 whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#C9AE74] animate-pulse"></span>
+                <span class="font-medium">EAT</span>
+                <span id="eatClockTop" class="font-bold text-white tabular-nums">(--:--)</span>
+              </div>
+
+              <!-- Unified Controls Dropdown Menu (Language, Theme & Time Format) -->
+              <div id="stUraelControlsWrapper" class="relative shrink-0">
+                <button
+                  id="stUraelControlsBtn"
+                  type="button"
+                  onclick="toggleControlsMenu(event)"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  aria-controls="stUraelControlsDropdown"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 text-xs font-semibold text-[#FAF9F6] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <svg class="w-3.5 h-3.5 text-[#C9AE74] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="4" y1="21" x2="4" y2="14" />
+                    <line x1="4" y1="10" x2="4" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="12" />
+                    <line x1="12" y1="8" x2="12" y2="3" />
+                    <line x1="20" y1="21" x2="20" y2="16" />
+                    <line x1="20" y1="12" x2="20" y2="3" />
+                    <line x1="1" y1="14" x2="7" y2="14" />
+                    <line x1="9" y1="8" x2="15" y2="8" />
+                    <line x1="17" y1="16" x2="23" y2="16" />
+                  </svg>
+                  <span class="hidden sm:inline" data-i18n="controlsLabel">Controls</span>
+                  <svg class="w-3 h-3 opacity-80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+
+                <!-- Controls Popover -->
+                <div
+                  id="stUraelControlsDropdown"
+                  role="menu"
+                  class="hidden fixed inset-x-4 top-20 sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-3 w-auto sm:w-80 rounded-2xl bg-white dark:bg-[#111917] text-[#182221] dark:text-[#F4F6F5] border hairline-border shadow-2xl p-5 space-y-4 z-50 text-left"
+                >
+                  <div class="flex items-center justify-between pb-3 border-b hairline-border">
+                    <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#0F3D3E] dark:text-[#C9AE74]" data-i18n="controlsHeader">
+                      CLINIC PREFERENCES
+                    </span>
+                    <span id="eatClockMenu" class="text-xs font-bold tabular-nums">EAT --:--</span>
+                  </div>
+
+                  <!-- Automatic Layout Mode Status -->
+                  <div class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border">
+                    <span class="text-[11px] font-semibold text-[#4A5568] dark:text-[#B8C2BF]" data-i18n="layoutModeLabel">Screen Mode</span>
+                    <span id="viewportModeBadge" class="text-[10px] font-extrabold tracking-wider uppercase text-[#0F3D3E] dark:text-[#C9AE74]">
+                      AUTO • DESKTOP
+                    </span>
+                  </div>
+
+                  <!-- 1. Language Switcher -->
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-xs font-bold" data-i18n="langLabel">Language</div>
+                      <div class="text-[11px] text-[#4A5568] dark:text-[#B8C2BF]">English / አማርኛ</div>
+                    </div>
+                    <div class="inline-flex p-1 rounded-full bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-[11px] font-bold">
+                      <button id="langEnBtn" type="button" onclick="applyLanguage('en')" class="px-3 py-1 rounded-full transition-colors cursor-pointer">EN</button>
+                      <button id="langAmBtn" type="button" onclick="applyLanguage('am')" class="px-3 py-1 rounded-full transition-colors cursor-pointer">አማ</button>
+                    </div>
+                  </div>
+
+                  <!-- 2. Appearance (Light / Dark Theme) -->
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-xs font-bold" data-i18n="themeLabel">Appearance</div>
+                      <div class="text-[11px] text-[#4A5568] dark:text-[#B8C2BF]" data-i18n="themeSub">Light or Dark mode</div>
+                    </div>
+                    <div class="inline-flex p-1 rounded-full bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-[11px] font-bold">
+                      <button id="themeLightBtn" type="button" onclick="setThemeMode('light')" class="px-3 py-1 rounded-full transition-colors cursor-pointer">Light</button>
+                      <button id="themeDarkBtn" type="button" onclick="setThemeMode('dark')" class="px-3 py-1 rounded-full transition-colors cursor-pointer">Dark</button>
+                    </div>
+                  </div>
+
+                  <!-- 3. Time Format (24H / 12H) -->
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-xs font-bold" data-i18n="clockFormatLabel">Time Format</div>
+                      <div class="text-[11px] text-[#4A5568] dark:text-[#B8C2BF]">Addis Ababa (EAT)</div>
+                    </div>
+                    <div class="inline-flex p-1 rounded-full bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-[11px] font-bold">
+                      <button id="clock24Btn" type="button" onclick="setTimeFormat(false)" class="px-3 py-1 rounded-full transition-colors cursor-pointer">24H</button>
+                      <button id="clock12Btn" type="button" onclick="setTimeFormat(true)" class="px-3 py-1 rounded-full transition-colors cursor-pointer">12H</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bell-Icon-Only Notification Button (No Text — Opens Dedicated Notifications Page) -->
+              <button
+                id="notificationBellBtn"
+                type="button"
+                onclick="openNotificationsPage()"
+                aria-label="Notifications"
+                title="Notifications"
+                class="relative inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 text-[#FAF9F6] transition-colors cursor-pointer shrink-0"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span id="notificationBellDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0F3D3E]"></span>
+              </button>
+
+              <!-- Book Consultation CTA -->
+              <button
+                type="button"
+                onclick="openBookingDrawer('General Internal Medicine')"
+                class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-[#C9AE74] hover:bg-[#D7BE88] text-[#0B1110] text-xs font-bold tracking-[0.04em] transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
+                data-i18n="navBookBtn"
+              >
+                Book Consultation
+              </button>
+
+              <!-- Mobile / Tablet Hamburger -->
+              <button
+                type="button"
+                onclick="toggleMobileMenu()"
+                aria-label="Toggle Navigation Menu"
+                class="xl:hidden w-9 h-9 rounded-full border border-white/25 bg-white/10 text-white flex items-center justify-center cursor-pointer shrink-0"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile / Tablet Dropdown Menu -->
+          <div id="mobileNavDrawer" class="hidden xl:hidden py-5 px-4 mb-3 rounded-2xl bg-[#0B2E2F]/95 backdrop-blur-xl border border-white/15 space-y-3 text-center">
+            <div class="flex flex-col space-y-1.5 text-sm font-medium">
+              <a href="#facility" onclick="setActiveNav('facility'); toggleMobileMenu()" class="top-nav-link justify-center" data-i18n="navFacility">Facility</a>
+              <a href="#specialties" onclick="setActiveNav('specialties'); toggleMobileMenu()" class="top-nav-link justify-center" data-i18n="navSpecialties">Departments</a>
+              <a href="#doctors" onclick="setActiveNav('doctors'); toggleMobileMenu()" class="top-nav-link justify-center" data-i18n="navDoctors">Doctors &amp; About</a>
+              <a href="#diagnostics" onclick="setActiveNav('diagnostics'); toggleMobileMenu()" class="top-nav-link justify-center" data-i18n="navDiagnostics">Diagnostics</a>
+              <a href="#reviews" onclick="setActiveNav('reviews'); toggleMobileMenu()" class="top-nav-link justify-center" data-i18n="navReviews">Reviews</a>
+              <a href="#location" onclick="setActiveNav('location'); toggleMobileMenu()" class="top-nav-link justify-center" data-i18n="navLocation">Location</a>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-2">
+              <button
+                type="button"
+                onclick="toggleMobileMenu(); openBookingDrawer('General Internal Medicine')"
+                class="py-3 rounded-full bg-[#C9AE74] text-[#0B1110] text-xs font-bold uppercase tracking-wider"
+              >
+                Book Consultation
+              </button>
+              <a
+                href="tel:9424"
+                class="py-3 rounded-full border border-white/25 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center"
+              >
+                Call 9424
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Mobile Quick-Action Bar (Shown Beneath Upper Bar on Mobile Vertical Screens) -->
+        <div id="mobileTopQuickBar" class="md:hidden bg-[#0A2B2C]/95 backdrop-blur-md border-t border-white/10 px-3 py-2">
+          <div class="max-w-md mx-auto grid grid-cols-3 gap-2">
+            <a
+              href="#specialties"
+              class="py-2 px-2 rounded-full bg-white/10 text-[#FAF9F6] text-center text-[11px] font-semibold truncate"
+              data-i18n="dockSpecialties"
+            >
+              Departments
+            </a>
+            <button
+              type="button"
+              onclick="openBookingDrawer('General Internal Medicine')"
+              class="py-2 px-2 rounded-full bg-[#C9AE74] text-[#0B1110] text-center text-[11px] font-bold uppercase tracking-wider cursor-pointer truncate"
+              data-i18n="dockBook"
+            >
+              Book Visit
+            </button>
+            <a
+              href="tel:9424"
+              class="py-2 px-2 rounded-full bg-white/10 text-[#FAF9F6] text-center text-[11px] font-semibold truncate"
+              data-i18n="dockCall"
+            >
+              Call 9424
+            </a>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO SHOWCASE (Clinic Photo Behind Top Bar, High-Contrast Overlay) -->
+    <!-- =================================================================== -->
+    <section id="heroTopShowcase" class="relative pt-32 sm:pt-36 pb-12 sm:pb-16 overflow-hidden border-b hairline-border">
+      <!-- Full-Bleed Clinic Exterior Background Photo -->
+      <img
+        id="heroClinicBgImg"
+        src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1800&q=85"
+        onerror="handleImgFallback(this, 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1800&q=85')"
+        alt="St. Urael Internal Medicine Specialty Clinic exterior building in Addis Ababa"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+
+      <!-- High-Contrast Deep Teal Gradient for Crisp White & Gold Text Legibility -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#061A1B]/95 via-[#0F3D3E]/85 to-[#061A1B]/45"></div>
+      <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FAF9F6] dark:from-[#0B1110] to-transparent"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+        <div class="max-w-2xl space-y-5 text-white">
+          <div class="inline-flex items-center gap-2.5 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-[#C9AE74]">
+            <span class="w-6 h-[1.5px] bg-[#C9AE74]"></span>
+            <span id="heroEyebrowText" data-i18n="heroEyebrow">WELCOME TO ST. URAEL CLINIC • YOUR HEALTH... OUR MISSION</span>
+          </div>
+
+          <h1 id="heroHeadlineText" class="font-editorial text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight text-white" data-i18n="heroHeadline">
+            Your Health... Our Mission
+          </h1>
+
+          <p id="heroLeadText" class="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl" data-i18n="heroLead">
+            Founded over 13 years ago and led by senior physicians, St. Urael offers 24/7 specialty internal medicine, clean examination and in-patient rooms, complimentary high-speed Wi-Fi, 4D Ultrasound, and a DRX digital X-ray system delivering results in under 10 seconds.
+          </p>
+
+          <!-- Primary Hero Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              onclick="openBookingDrawer('General Internal Medicine')"
+              class="px-6 py-3.5 rounded-full bg-[#C9AE74] hover:bg-[#D7BE88] text-[#0B1110] text-xs font-extrabold uppercase tracking-wider shadow-lg transition-all cursor-pointer"
+              data-i18n="heroBookBtn"
+            >
+              Make an Appointment
+            </button>
+
+            <a
+              href="tel:+251940464646"
+              class="px-6 py-3.5 rounded-full bg-[#0F3D3E]/90 hover:bg-[#165253] border border-white/30 text-white text-xs font-bold uppercase tracking-wider transition-colors"
+              data-i18n="heroEmergencyBtn"
+            >
+              Call 9424 / 094 046 4646
+            </a>
+
+            <button
+              type="button"
+              onclick="openNotificationsPage()"
+              class="px-5 py-3.5 rounded-full bg-white/12 hover:bg-white/22 border border-white/25 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center gap-2"
+            >
+              <span id="heroAcceptedDot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span data-i18n="heroCheckStatusBtn">Check Pass Status</span>
+            </button>
+          </div>
+
+          <!-- Official Clinic Authority Metrics (From sainturaelclinic.com) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 mt-3 border-t border-white/20">
+            <div>
+              <div id="heroStatExp" class="font-editorial text-2xl sm:text-3xl font-extrabold text-[#C9AE74]">9</div>
+              <div class="text-[11px] font-medium text-white/85 mt-0.5" data-i18n="statExperienceLabel">Year Of Experience</div>
+            </div>
+            <div>
+              <div id="heroStatServices" class="font-editorial text-2xl sm:text-3xl font-extrabold text-white">2</div>
+              <div class="text-[11px] font-medium text-white/85 mt-0.5" data-i18n="statServicesLabel">Total Services</div>
+            </div>
+            <div>
+              <div id="heroStatDepts" class="font-editorial text-2xl sm:text-3xl font-extrabold text-[#C9AE74]">6</div>
+              <div class="text-[11px] font-medium text-white/85 mt-0.5" data-i18n="statDepartmentsLabel">Total Departments</div>
+            </div>
+            <div>
+              <div id="heroStatDoctors" class="font-editorial text-2xl sm:text-3xl font-extrabold text-white">3</div>
+              <div class="text-[11px] font-medium text-white/85 mt-0.5" data-i18n="statDoctorsLabel">Number of Doctors</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- ================================================================= -->
+      <!-- 3. HOSPITAL ARCHITECTURE & CLINICAL SUITES (#facility)            -->
+      <!-- ================================================================= -->
+      <section id="facility" class="py-20 lg:py-28 border-b hairline-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
+          <div class="max-w-2xl space-y-3">
+            <div class="text-[11px] font-bold tracking-[0.22em] uppercase text-[#B89B5E] dark:text-[#C9AE74]" data-i18n="facilityEyebrow">
+              HOSPITAL ARCHITECTURE &amp; CLINICAL SUITES
+            </div>
+            <h2 id="facilityTitleText" class="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight" data-i18n="facilityTitle">
+              Designed for Calm, Precision &amp; Round-the-Clock Care
+            </h2>
+            <p id="facilityLeadText" class="text-sm sm:text-base text-[#4A5568] dark:text-[#B8C2BF] leading-relaxed" data-i18n="facilityLead">
+              Explore our hospital exterior, 24-hour patient reception, inpatient observation suites, and automated diagnostic laboratories.
+            </p>
+          </div>
+
+          <div id="facilityGalleryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 4. CENTERS OF CLINICAL EXCELLENCE (#specialties)                  -->
+      <!-- ================================================================= -->
+      <section id="specialties" class="py-20 lg:py-28 border-b hairline-border bg-white/50 dark:bg-[#0E1614]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
+          <div class="max-w-2xl space-y-3">
+            <div class="text-[11px] font-bold tracking-[0.22em] uppercase text-[#B89B5E] dark:text-[#C9AE74]" data-i18n="specEyebrow">
+              CLINICAL DEPARTMENTS &amp; SUB-SPECIALTIES
+            </div>
+            <h2 id="specTitleText" class="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight" data-i18n="specTitle">
+              Centers of Clinical Excellence
+            </h2>
+            <p id="specLeadText" class="text-sm sm:text-base text-[#4A5568] dark:text-[#B8C2BF] leading-relaxed" data-i18n="specLead">
+              Select any of our clinical departments—including Internal Medicine, Cardiology, Gastroenterology, Endocrinology, ENT, Dermatology, Minor Surgery, DRX Radiology, and COVID-19 RT-PCR &amp; Infectious Disease Care—to review protocols and schedule a visit.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left 5 Columns: Interactive Department Index -->
+            <div id="specialtyIndexList" class="lg:col-span-5 space-y-2.5"></div>
+
+            <!-- Right 7 Columns: Selected Department Clinical Detail Panel -->
+            <div id="specialtyDetailPanel" class="lg:col-span-7 porcelain-surface p-6 sm:p-10 space-y-6"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 5. ATTENDING PHYSICIANS & CLINIC HERITAGE (#doctors)              -->
+      <!-- ================================================================= -->
+      <section id="doctors" class="py-20 lg:py-28 border-b hairline-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="text-[11px] font-bold tracking-[0.22em] uppercase text-[#B89B5E] dark:text-[#C9AE74]" data-i18n="doctorsEyebrow">
+                PHYSICIAN ROSTER &amp; CLINICAL SCHEDULES
+              </div>
+              <h2 id="doctorsTitleText" class="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight" data-i18n="doctorsTitle">
+                Led by Senior Ethiopian Internal Medicine Specialists
+              </h2>
+              <p id="doctorsLeadText" class="text-sm text-[#4A5568] dark:text-[#B8C2BF] leading-relaxed" data-i18n="doctorsLead">
+                St. Urael Medical Service PLC was established over 13 years ago by three senior physicians committed to accurate diagnosis, ethical care, and continuous 24/7 medical availability.
+              </p>
+
+              <!-- Vision, Mission & Core Values Card -->
+              <div class="porcelain-surface p-6 space-y-4">
+                <div>
+                  <div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#0F3D3E] dark:text-[#C9AE74]">OUR VISION &amp; MISSION</div>
+                  <p id="visionMissionText" class="text-xs text-[#4A5568] dark:text-[#B8C2BF] mt-1.5 leading-relaxed">
+                    To remain Ethiopia’s trusted center of excellence in internal medicine and rapid diagnostics—delivering compassionate, evidence-based treatment around the clock.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2 border-t hairline-border">
+                  <span class="px-3 py-1 rounded-full bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-[11px] font-semibold">Service</span>
+                  <span class="px-3 py-1 rounded-full bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-[11px] font-semibold">Patient First</span>
+                  <span class="px-3 py-1 rounded-full bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-[11px] font-semibold">Transparency</span>
+                  <span class="px-3 py-1 rounded-full bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-[11px] font-semibold">Ethics</span>
+                  <span class="px-3 py-1 rounded-full bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-[11px] font-semibold">Respect</span>
+                  <span class="px-3 py-1 rounded-full bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-[11px] font-semibold">Innovation</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 7 Columns: Attending Physicians Roster -->
+            <div id="doctorsRosterGrid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 6. DIAGNOSTICS & RAPID TURNAROUND (#diagnostics)                  -->
+      <!-- ================================================================= -->
+      <section id="diagnostics" class="py-20 lg:py-28 border-b hairline-border bg-white/50 dark:bg-[#0E1614]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
+          <div class="max-w-2xl space-y-3">
+            <div class="text-[11px] font-bold tracking-[0.22em] uppercase text-[#B89B5E] dark:text-[#C9AE74]" data-i18n="diagEyebrow">
+              RAPID IMAGING &amp; CLINICAL LABORATORY
+            </div>
+            <h2 id="diagTitleText" class="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight" data-i18n="diagTitle">
+              Precision Diagnostics Under One Roof
+            </h2>
+            <p id="diagLeadText" class="text-sm sm:text-base text-[#4A5568] dark:text-[#B8C2BF] leading-relaxed" data-i18n="diagLead">
+              Equipped with a DRX digital X-ray system producing high-definition images in under 10 seconds, 4D Ultrasound, and a full automated hematology and clinical chemistry laboratory.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="porcelain-surface p-6 space-y-3">
+              <div class="text-xs font-extrabold tracking-[0.18em] uppercase text-[#B89B5E] dark:text-[#C9AE74]">&lt; 10 SECONDS</div>
+              <h3 class="font-editorial text-lg font-bold">DRX Digital X-Ray</h3>
+              <p class="text-xs text-[#4A5568] dark:text-[#B8C2BF] leading-relaxed">
+                Immediate wireless digital radiography with reduced radiation exposure and instant specialist review.
+              </p>
+            </div>
+
+            <div class="porcelain-surface p-6 space-y-3">
+              <div class="text-xs font-extrabold tracking-[0.18em] uppercase text-[#B89B5E] dark:text-[#C9AE74]">HIGH-DEFINITION</div>
+              <h3 class="font-editorial text-lg font-bold">4D Ultrasound &amp; Echo</h3>
+              <p class="text-xs text-[#4A5568] dark:text-[#B8C2BF] leading-relaxed">
+                Abdominal, vascular, thyroid, and Doppler ultrasound diagnostics performed by senior radiologists.
+              </p>
+            </div>
+
+            <div class="porcelain-surface p-6 space-y-3">
+              <div class="text-xs font-extrabold tracking-[0.18em] uppercase text-[#B89B5E] dark:text-[#C9AE74]">24/7 AUTOMATED LAB</div>
+              <h3 class="font-editorial text-lg font-bold">Clinical Chemistry &amp; PCR</h3>
+              <p class="text-xs text-[#4A5568] dark:text-[#B8C2BF] leading-relaxed">
+                Complete blood counts, liver/renal panels, HbA1c, cardiac biomarkers, and COVID-19 RT-PCR testing.
+              </p>
+            </div>
+
+            <div class="porcelain-surface p-6 space-y-3">
+              <div class="text-xs font-extrabold tracking-[0.18em] uppercase text-[#B89B5E] dark:text-[#C9AE74]">IN-PATIENT COMFORT</div>
+              <h3 class="font-editorial text-lg font-bold">Observation Suites &amp; Wi-Fi</h3>
+              <p class="text-xs text-[#4A5568] dark:text-[#B8C2BF] leading-relaxed">
+                Clean private examination and inpatient stabilization rooms with complimentary high-speed Wi-Fi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 7. PATIENT REVIEWS (Add & Remove Only Own Review in Public Mode)  -->
+      <!-- ================================================================= -->
+      <section id="reviews" class="py-20 lg:py-28 border-b hairline-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold tracking-[0.22em] uppercase text-[#B89B5E] dark:text-[#C9AE74]" data-i18n="reviewsEyebrow">
+                VERIFIED PATIENT EXPERIENCES
+              </div>
+              <h2 class="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight" data-i18n="reviewsTitle">
+                Patient Reflections &amp; Feedback
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              onclick="togglePublicReviewForm()"
+              class="px-5 py-3 rounded-full bg-[#0F3D3E] dark:bg-[#C9AE74] text-[#FAF9F6] dark:text-[#0B1110] text-xs font-bold uppercase tracking-wider cursor-pointer self-start sm:self-auto"
+              data-i18n="addReviewBtn"
+            >
+              + Share Your Experience
+            </button>
+          </div>
+
+          <!-- Public Add-Review Form -->
+          <form id="publicReviewForm" onsubmit="submitPublicReview(event)" class="hidden porcelain-surface p-6 sm:p-8 space-y-5 max-w-2xl">
+            <div class="flex items-center justify-between">
+              <h3 class="font-editorial text-lg font-bold" data-i18n="reviewFormTitle">Write a Patient Review</h3>
+              <button type="button" onclick="togglePublicReviewForm()" class="text-xs font-bold text-[#4A5568] hover:text-[#0F3D3E] cursor-pointer">✕</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="revAuthorInput" class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="revNameLabel">Your Name *</label>
+                <input id="revAuthorInput" type="text" required placeholder="e.g., Dawit Bekele" class="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-sm" />
+              </div>
+              <div>
+                <label for="revDeptInput" class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="revDeptLabel">Department Visited</label>
+                <input id="revDeptInput" type="text" placeholder="e.g., General Internal Medicine" class="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label for="revRatingInput" class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="revRatingLabel">Rating</label>
+              <select id="revRatingInput" class="w-full sm:w-48 px-4 py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-sm font-semibold">
+                <option value="5">★★★★★ (5/5)</option>
+                <option value="4">★★★★☆ (4/5)</option>
+                <option value="3">★★★☆☆ (3/5)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="revTextInput" class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="revCommentLabel">Your Experience *</label>
+              <textarea id="revTextInput" rows="3" required placeholder="Share how our physicians, nursing staff, or diagnostics helped you..." class="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="px-6 py-3 rounded-full bg-[#0F3D3E] dark:bg-[#C9AE74] text-[#FAF9F6] dark:text-[#0B1110] text-xs font-bold uppercase tracking-wider cursor-pointer" data-i18n="revSubmitBtn">
+              Publish Review
+            </button>
+          </form>
+
+          <!-- Reviews Grid -->
+          <div id="patientReviewsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 8. LOCATION & 24/7 EMERGENCY CONTACT DIRECTORY (#location)        -->
+      <!-- ================================================================= -->
+      <section id="location" class="py-20 lg:py-28 bg-white/50 dark:bg-[#0E1614]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+          <div class="porcelain-surface p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="text-[11px] font-bold tracking-[0.22em] uppercase text-[#B89B5E] dark:text-[#C9AE74]" data-i18n="locEyebrow">
+                LOCATION &amp; 24/7 DIRECT LINES
+              </div>
+              <h2 id="locTitleText" class="font-editorial text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="locTitle">
+                Rwanda Street, Beside Rwanda Embassy, Addis Ababa
+              </h2>
+              <p id="locLeadText" class="text-sm text-[#4A5568] dark:text-[#B8C2BF] leading-relaxed" data-i18n="locLead">
+                Open 24 hours a day, 7 days a week for urgent internal medicine consultations, rapid DRX X-ray imaging, 4D Ultrasound, and laboratory diagnostics.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onclick="copyClinicLandmark()"
+                  class="px-5 py-2.5 rounded-full border hairline-border hover:border-[#0F3D3E] text-xs font-bold uppercase tracking-wider cursor-pointer"
+                  data-i18n="copyLandmarkBtn"
+                >
+                  Copy Landmark
+                </button>
+                <a
+                  href="https://maps.google.com/?q=St.+Urael+Internal+Medicine+Specialty+Clinic+Addis+Ababa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-5 py-2.5 rounded-full bg-[#0F3D3E] dark:bg-[#C9AE74] text-[#FAF9F6] dark:text-[#0B1110] text-xs font-bold uppercase tracking-wider"
+                >
+                  Open Google Maps ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a id="locShortCodeLink" href="tel:9424" class="porcelain-surface p-5 block hover:border-[#0F3D3E]">
+                <div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#B89B5E] dark:text-[#C9AE74]">24/7 SHORT CODE</div>
+                <div id="locShortCodeVal" class="font-editorial text-2xl font-extrabold mt-1">9424</div>
+                <div class="text-xs text-[#4A5568] dark:text-[#B8C2BF] mt-1">Tap to call triage desk</div>
+              </a>
+
+              <a id="locPrimaryPhoneLink" href="tel:+251940464646" class="porcelain-surface p-5 block hover:border-[#0F3D3E]">
+                <div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#B89B5E] dark:text-[#C9AE74]">MOBILE &amp; WHATSAPP</div>
+                <div id="locPrimaryPhoneVal" class="font-editorial text-lg font-extrabold mt-1">094 046 4646</div>
+                <div class="text-xs text-[#4A5568] dark:text-[#B8C2BF] mt-1">Direct reception line</div>
+              </a>
+
+              <a id="locSecondaryPhoneLink" href="tel:+251940565656" class="porcelain-surface p-5 block hover:border-[#0F3D3E]">
+                <div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#B89B5E] dark:text-[#C9AE74]">SECONDARY MOBILE</div>
+                <div id="locSecondaryPhoneVal" class="font-editorial text-lg font-extrabold mt-1">094 056 5656</div>
+                <div class="text-xs text-[#4A5568] dark:text-[#B8C2BF] mt-1">24/7 patient desk</div>
+              </a>
+
+              <a id="locLandlineLink" href="tel:+251116662556" class="porcelain-surface p-5 block hover:border-[#0F3D3E]">
+                <div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#B89B5E] dark:text-[#C9AE74]">CLINIC LANDLINE</div>
+                <div id="locLandlineVal" class="font-editorial text-lg font-extrabold mt-1">011 666 2556</div>
+                <div class="text-xs text-[#4A5568] dark:text-[#B8C2BF] mt-1">info@sainturaelclinic.com</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t hairline-border py-10 bg-[#FAF9F6] dark:bg-[#0B1110]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#4A5568] dark:text-[#B8C2BF]">
+        <div>
+          <span class="font-editorial font-bold text-[#182221] dark:text-white">St. Urael Medical Service PLC</span> • “Your Health... Our Mission”
+        </div>
+        <div class="flex flex-wrap items-center gap-5 font-semibold">
+          <a href="tel:9424" class="hover:text-[#0F3D3E] dark:hover:text-[#C9AE74]">Short Code: 9424</a>
+          <a href="tel:+251940464646" class="hover:text-[#0F3D3E] dark:hover:text-[#C9AE74]">094 046 4646</a>
+          <a href="mailto:info@sainturaelclinic.com" class="hover:text-[#0F3D3E] dark:hover:text-[#C9AE74]">info@sainturaelclinic.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Live Floating Patient Acceptance Notification Banner -->
+    <div
+      id="patientAcceptanceBanner"
+      role="status"
+      aria-live="polite"
+      class="hidden fixed bottom-5 inset-x-4 sm:inset-x-auto sm:right-6 sm:bottom-6 z-50 sm:max-w-md rounded-2xl bg-white dark:bg-[#111917] border-2 border-emerald-600 shadow-2xl p-5"
+    >
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-base shrink-0">
+          ✓
+        </div>
+        <div class="flex-1 space-y-1">
+          <div class="text-[10px] font-extrabold tracking-[0.18em] uppercase text-emerald-700 dark:text-emerald-400" data-i18n="acceptBannerEyebrow">
+            APPOINTMENT ACCEPTED BY CLINIC
+          </div>
+          <div id="acceptBannerTitle" class="font-editorial text-sm font-bold">
+            Your Visit Is Accepted!
+          </div>
+          <div id="acceptBannerSub" class="text-xs text-[#4A5568] dark:text-[#B8C2BF]"></div>
+          <div class="flex items-center gap-2 pt-2">
+            <button
+              type="button"
+              onclick="viewAcceptedPassFromBanner()"
+              class="px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold uppercase tracking-wider cursor-pointer"
+              data-i18n="acceptBannerViewBtn"
+            >
+              Open Notifications →
+            </button>
+            <button
+              type="button"
+              onclick="dismissAcceptanceBanner()"
+              class="px-3 py-2 rounded-full border hairline-border text-[11px] font-semibold cursor-pointer"
+              data-i18n="acceptBannerCloseBtn"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> <!-- End #publicClinicView -->
+
+  <!-- ===================================================================== -->
+  <!-- 2. DEDICATED PATIENT NOTIFICATIONS PAGE (#notificationsPageView)      -->
+  <!-- ===================================================================== -->
+  <div id="notificationsPageView" class="hidden min-h-screen bg-[#FAF9F6] dark:bg-[#0B1110]">
+    <header class="sticky top-0 z-40 bg-[#0F3D3E] text-[#FAF9F6] border-b border-white/10 shadow-md">
+      <div class="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="closeNotificationsPage()"
+            class="px-3.5 py-1.5 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <span>←</span>
+            <span data-i18n="notifBackBtn">Back to Clinic</span>
+          </button>
+          <span class="font-editorial text-sm sm:text-base font-bold tracking-tight" data-i18n="notifPageBarTitle">
+            Notifications
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onclick="closeNotificationsPage(); openBookingDrawer('General Internal Medicine');"
+          class="px-4 py-1.5 rounded-full bg-[#C9AE74] hover:bg-[#D7BE88] text-[#0B1110] text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+          data-i18n="navBookBtn"
+        >
+          Book Consultation
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b hairline-border pb-6">
+        <div class="space-y-2">
+          <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#B89B5E] dark:text-[#C9AE74]" data-i18n="notifEyebrow">
+            ST. URAEL RECEPTION • LIVE UPDATES
+          </div>
+          <h1 class="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight" data-i18n="notifPageTitle">
+            Appointment Acceptance Notifications
+          </h1>
+          <p class="text-xs sm:text-sm text-[#4A5568] dark:text-[#B8C2BF] max-w-2xl leading-relaxed" data-i18n="notifPageLead">
+            View official acceptance confirmations from St. Urael Reception or look up your visit status using your Reference Code (STU-XXXX) or mobile phone number.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="refreshNotificationsPage()"
+          class="px-4 py-2.5 rounded-full border hairline-border bg-white dark:bg-[#111917] hover:border-[#0F3D3E] dark:hover:border-[#C9AE74] text-xs font-bold uppercase tracking-wider cursor-pointer shrink-0 self-start sm:self-auto"
+          data-i18n="notifRefreshBtn"
+        >
+          ↻ Refresh
+        </button>
+      </div>
+
+      <!-- Lookup & Filter Controls -->
+      <div class="porcelain-surface p-5 sm:p-6 space-y-4">
+        <form onsubmit="handleNotifPageSearch(event)" class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="notifPageSearchInput"
+            type="text"
+            oninput="renderNotificationsPage()"
+            placeholder="Search by Reference Code (STU-9401) or Phone Number..."
+            class="flex-1 px-4 py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-sm font-semibold focus:outline-none focus:border-[#0F3D3E] dark:focus:border-[#C9AE74]"
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-xl bg-[#0F3D3E] hover:bg-[#165253] dark:bg-[#C9AE74] dark:hover:bg-[#D2BA84] text-[#FAF9F6] dark:text-[#0B1110] text-xs font-bold uppercase tracking-wider cursor-pointer shrink-0"
+            data-i18n="statusCheckBtn"
+          >
+            Check Status
+          </button>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-notif-filter="all"
+            onclick="setNotifPageFilter('all')"
+            class="px-4 py-1.5 rounded-full bg-[#0F3D3E] text-[#FAF9F6] dark:bg-[#C9AE74] dark:text-[#0B1110] text-xs font-semibold cursor-pointer"
+          >
+            All Updates
+          </button>
+          <button
+            type="button"
+            data-notif-filter="Confirmed"
+            onclick="setNotifPageFilter('Confirmed')"
+            class="px-4 py-1.5 rounded-full border hairline-border text-xs font-semibold hover:border-[#0F3D3E] cursor-pointer"
+          >
+            Accepted
+          </button>
+          <button
+            type="button"
+            data-notif-filter="Pending"
+            onclick="setNotifPageFilter('Pending')"
+            class="px-4 py-1.5 rounded-full border hairline-border text-xs font-semibold hover:border-[#0F3D3E] cursor-pointer"
+          >
+            Pending
+          </button>
+        </div>
+      </div>
+
+      <!-- Notifications Feed -->
+      <div id="notificationsPageFeed" class="space-y-4"></div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SLIDE-OVER APPOINTMENT BOOKING & DIGITAL PASS DRAWER               -->
+  <!-- ===================================================================== -->
+  <div
+    id="bookingBackdrop"
+    onclick="closeBookingDrawer()"
+    class="fixed inset-0 z-50 hidden opacity-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300"
+  ></div>
+
+  <aside
+    id="bookingDrawer"
+    aria-label="Appointment Booking Drawer"
+    class="fixed inset-x-0 bottom-0 sm:inset-x-auto sm:top-0 sm:right-0 z-50 h-[92vh] sm:h-full w-full sm:max-w-lg rounded-t-3xl sm:rounded-none bg-[#FAF9F6] dark:bg-[#0B1110] border-t sm:border-t-0 sm:border-l hairline-border shadow-2xl translate-y-full sm:translate-y-0 sm:translate-x-full transition-transform duration-300 overflow-y-auto"
+  >
+    <div class="sm:hidden pt-3 pb-1 flex justify-center">
+      <span class="w-10 h-1 rounded-full bg-black/15 dark:bg-white/20"></span>
+    </div>
+
+    <div class="p-6 sm:p-9 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b hairline-border pb-4">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B89B5E] dark:text-[#C9AE74]">
+            ST. URAEL • 24/7 TRIAGE DESK
+          </div>
+          <h2 class="font-editorial text-xl sm:text-2xl font-extrabold mt-0.5" data-i18n="drawerTitle">
+            Schedule Clinical Visit
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeBookingDrawer()"
+          aria-label="Close Drawer"
+          class="w-9 h-9 rounded-full border hairline-border flex items-center justify-center text-sm cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Booking Form -->
+      <form id="patientBookingForm" onsubmit="submitAppointmentBooking(event)" class="space-y-4">
+        <div>
+          <label for="bookPatientName" class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="fieldPatientName">Patient Full Name *</label>
+          <input id="bookPatientName" type="text" required placeholder="e.g., Selamawit Tadesse" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#111917] border hairline-border text-sm font-semibold" />
+        </div>
+
+        <div>
+          <label for="bookPatientPhone" class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="fieldPatientPhone">Mobile Phone (+251) *</label>
+          <input id="bookPatientPhone" type="tel" required placeholder="0911 22 33 44" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#111917] border hairline-border text-sm font-semibold" />
+        </div>
+
+        <div>
+          <label for="bookDepartment" class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="fieldDepartment">Clinical Department</label>
+          <select id="bookDepartment" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#111917] border hairline-border text-sm font-semibold">
+            <option value="General Internal Medicine">General Internal Medicine (24/7)</option>
+            <option value="Cardiology">Cardiology &amp; Hypertension</option>
+            <option value="Gastroenterology & Hepatology">Gastroenterology &amp; Hepatology</option>
+            <option value="Endocrinology & Diabetology">Endocrinology &amp; Diabetology</option>
+            <option value="ENT (Ear, Nose & Throat)">ENT (Ear, Nose &amp; Throat)</option>
+            <option value="Dermatology">Dermatology</option>
+            <option value="Minor Surgery">Minor Surgery</option>
+            <option value="Radiology & Laboratory (DRX X-Ray / 4D Ultrasound)">Radiology &amp; Laboratory (DRX X-Ray / 4D Ultrasound)</option>
+            <option value="COVID-19 RT-PCR & Infectious Disease Care">COVID-19 RT-PCR &amp; Infectious Disease Care</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bookDoctor" class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="fieldDoctor">Preferred Physician</label>
+            <select id="bookDoctor" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#111917] border hairline-border text-sm font-semibold">
+              <option value="Dr. Murad Mohammed">Dr. Murad Mohammed</option>
+              <option value="Dr. Moges Kebebew">Dr. Moges Kebebew</option>
+              <option value="Dr. Elias Gizaw">Dr. Elias Gizaw</option>
+              <option value="Dr. Adefris Beyene">Dr. Adefris Beyene</option>
+              <option value="Dr. Assefa Tesfaye">Dr. Assefa Tesfaye</option>
+              <option value="First Available Specialist">First Available Specialist</option>
+            </select>
+          </div>
+          <div>
+            <label for="bookDate" class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="fieldDate">Preferred Date</label>
+            <input id="bookDate" type="date" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#111917] border hairline-border text-sm font-semibold" />
+          </div>
+        </div>
+
+        <div>
+          <label for="bookNotes" class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="fieldNotes">Symptoms or Diagnostic Request</label>
+          <textarea id="bookNotes" rows="2" placeholder="Optional notes for triage..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#111917] border hairline-border text-sm"></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 rounded-full bg-[#0F3D3E] hover:bg-[#165253] dark:bg-[#C9AE74] dark:hover:bg-[#D7BE88] text-[#FAF9F6] dark:text-[#0B1110] text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+          data-i18n="submitBookingBtn"
+        >
+          Generate Digital Appointment Pass →
+        </button>
+      </form>
+
+      <!-- Issued Digital Appointment Pass -->
+      <div id="issuedPassPanel" class="hidden space-y-5">
+        <div class="porcelain-surface p-6 space-y-4 border-2 border-[#0F3D3E] dark:border-[#C9AE74]">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B89B5E]">DIGITAL APPOINTMENT PASS</div>
+              <div id="passRefCode" class="font-editorial text-2xl font-extrabold mt-0.5">STU-9401</div>
+            </div>
+            <span id="passLiveStatusPill" class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold">
+              ⏳ Pending Acceptance
+            </span>
+          </div>
+
+          <div id="passAcceptanceBannerNote" class="p-3.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-xs leading-relaxed">
+            Submitted to St. Urael Reception. Tap the bell icon in the top bar anytime to view your live acceptance confirmation.
+          </div>
+
+          <dl class="grid grid-cols-2 gap-3 text-xs pt-2 border-t hairline-border">
+            <div>
+              <dt class="text-[#4A5568] dark:text-[#B8C2BF]">Patient</dt>
+              <dd id="passPatientVal" class="font-bold mt-0.5"></dd>
+            </div>
+            <div>
+              <dt class="text-[#4A5568] dark:text-[#B8C2BF]">Phone</dt>
+              <dd id="passPhoneVal" class="font-bold mt-0.5"></dd>
+            </div>
+            <div>
+              <dt class="text-[#4A5568] dark:text-[#B8C2BF]">Department</dt>
+              <dd id="passDeptVal" class="font-bold mt-0.5"></dd>
+            </div>
+            <div>
+              <dt class="text-[#4A5568] dark:text-[#B8C2BF]">Physician &amp; Date</dt>
+              <dd id="passDocDateVal" class="font-bold mt-0.5"></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="space-y-2.5">
+          <button
+            type="button"
+            onclick="closeBookingDrawer(); openNotificationsPage();"
+            class="w-full py-3.5 rounded-full bg-[#0F3D3E] dark:bg-[#C9AE74] text-[#FAF9F6] dark:text-[#0B1110] text-xs font-bold uppercase tracking-wider cursor-pointer"
+          >
+            Open Notifications Page →
+          </button>
+
+          <a
+            id="passWhatsappLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 rounded-full border hairline-border hover:border-[#0F3D3E] text-xs font-bold uppercase tracking-wider flex items-center justify-center"
+          >
+            Send Pass via WhatsApp →
+          </a>
+
+          <a
+            id="passSmsLink"
+            href="#"
+            class="w-full py-3 rounded-full border hairline-border hover:border-[#0F3D3E] text-xs font-bold uppercase tracking-wider flex items-center justify-center"
+          >
+            Send Triage Pass via SMS (094 046 4646)
+          </a>
+
+          <button
+            type="button"
+            onclick="resetBookingDrawer()"
+            class="w-full py-2.5 text-xs font-semibold text-[#4A5568] dark:text-[#B8C2BF] hover:underline cursor-pointer"
+          >
+            ← Book Another Appointment
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Subtle Floating Toast -->
+  <div
+    id="clinicToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#0F3D3E] text-[#FAF9F6] text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <span id="clinicToastText">Done</span>
+  </div>
+
+  <script>
+    /**
+     * Optional Free Cross-Domain Cloud Sync Endpoint (Supabase or Firebase)
+     * Leave empty ("") for instant same-domain sync with manager.html,
+     * OR paste your free Supabase URL (e.g. "https://xyz.supabase.co") + Anon Key
+     * into both index.html and manager.html to connect separate domains live!
+     */
+    const DEFAULT_CLOUD_DB_URL = 'https://sqgffukzgtonfkojysxb.supabase.co/rest/v1/';
+    const DEFAULT_CLOUD_DB_KEY = 'sb_publishable_81SkWdfh8tqUleDTp_minA__7D98XQj';
+
+    const STORAGE_KEYS = {
+      appointments: 'st_urael_appointments_v1',
+      doctors: 'st_urael_doctors_v1',
+      reviews: 'st_urael_reviews_v1',
+      removedCoreReviews: 'st_urael_removed_core_reviews_v1',
+      myReviewIds: 'st_urael_my_review_ids_v1',
+      myPassRefs: 'st_urael_my_pass_refs_v1',
+      announcement: 'st_urael_announcement_v1',
+      stats: 'st_urael_stats_v1',
+      siteContent: 'st_urael_site_content_v1',
+      cloudDbUrl: 'st_urael_cloud_db_url_v1',
+      cloudDbKey: 'st_urael_cloud_db_key_v1'
+    };
+
+    const state = {
+      lang: 'en',
+      use12Hour: false,
+      activeNav: 'facility',
+      selectedSpecIndex: 0,
+      appointments: [],
+      doctors: [],
+      userReviews: [],
+      removedCoreReviewIds: [],
+      myReviewIds: [],
+      myPassRefs: [],
+      acknowledgedAcceptedRefs: [],
+      bannerPassRef: null,
+      notifPageFilter: 'all',
+      issuedPass: null
+    };
+
+    const facilityGallery = [
+      {
+        titleEn: 'St. Urael Main Clinical Building',
+        titleAm: 'የቅዱስ ዑራኤል ዋና የሕክምና ሕንፃ',
+        subEn: 'Rwanda Street, beside Rwanda Embassy — 24/7 emergency & outpatient access.',
+        subAm: 'ሩዋንዳ መንገድ ከሩዋንዳ ኤምባሲ ጎን — የ24/7 ድንገተኛ እና የተመላላሽ ሕክምና።',
+        img: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1000&q=85',
+        fallback: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        titleEn: 'Clean Consultation & Inpatient Suites',
+        titleAm: 'ንጹህ የምርመራ እና የተኝቶ ታካሚ ክፍሎች',
+        subEn: 'Private examination rooms, observation beds, and complimentary high-speed Wi-Fi.',
+        subAm: 'የግል የምርመራ ክፍሎች፣ የተኝቶ ታካሚ አልጋዎች እና ነጻ ፈጣን Wi-Fi።',
+        img: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=85',
+        fallback: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        titleEn: 'DRX Digital X-Ray & 4D Ultrasound Suite',
+        titleAm: 'DRX ዲጂታል ራጅ እና 4D አልትራሳውንድ ክፍል',
+        subEn: 'Rapid diagnostic imaging delivering digital X-ray results in under 10 seconds.',
+        subAm: 'የራጅ ውጤትን ከ10 ሰከንድ ባነሰ ጊዜ የሚያወጣ ዘመናዊ የምርመራ ክፍል።',
+        img: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=85',
+        fallback: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=85'
+      }
+    ];
+
+    const specialtiesData = [
+      {
+        code: '01',
+        nameEn: 'General Internal Medicine',
+        nameAm: 'ጠቅላላ የውስጥ ደዌ ሕክምና',
+        leadEn: 'Comprehensive 24/7 adult medical evaluation, acute fever workup, chronic disease management, and inpatient stabilization.',
+        leadAm: 'የ24/7 የአዋቂዎች የውስጥ ደዌ ምርመራ፣ የትኩሳት እና ተላላፊ በሽታዎች ሕክምና እንዲሁም የተኝቶ ታካሚ ክትትል።',
+        highlightsEn: ['24/7 Senior Physician Coverage', 'Hypertension, Renal & Metabolic Care', 'Clean Private Observation Rooms']
+      },
+      {
+        code: '02',
+        nameEn: 'Cardiology',
+        nameAm: 'የልብ እና የደም ቧንቧ ሕክምና',
+        leadEn: 'Diagnostic evaluation and long-term management of hypertension, chest pain, heart failure, and arrhythmias.',
+        leadAm: 'የደም ግፊት፣ የደረት ህመም፣ የልብ ድካም እና የልብ ምት መዛባት ምርመራና ሕክምና።',
+        highlightsEn: ['12-Lead ECG & Echocardiography', 'Hypertension & Lipid Management', 'Rapid Cardiac Biomarker Panel']
+      },
+      {
+        code: '03',
+        nameEn: 'Gastroenterology & Hepatology',
+        nameAm: 'የጨጓራ፣ የአንጀት እና የጉበት ሕክምና',
+        leadEn: 'Targeted diagnosis and treatment of gastritis, peptic ulcer disease, liver disorders, and digestive conditions.',
+        leadAm: 'የጨጓራ ህመም፣ የጉበት በሽታዎች እና የምግብ መፈጨት ሥርዓት ችግሮች ልዩ ሕክምና።',
+        highlightsEn: ['H. Pylori & Liver Function Panels', 'Abdominal 4D Ultrasound', 'Personalized Nutrition & Therapy']
+      },
+      {
+        code: '04',
+        nameEn: 'Endocrinology & Diabetology',
+        nameAm: 'የስኳር እና የሆርሞን ሕክምና',
+        leadEn: 'Structured diabetes glycemic control, thyroid disorder evaluation, and metabolic syndrome management.',
+        leadAm: 'የስኳር በሽታ ቁጥጥር፣ የታይሮይድ ዕጢ እና የሆርሞን መዛባት ልዩ ክትትል።',
+        highlightsEn: ['HbA1c & Thyroid Hormone Profiling', 'Diabetic Neuropathy & Renal Screening', 'Long-Term Glycemic Care Plans']
+      },
+      {
+        code: '05',
+        nameEn: 'ENT (Ear, Nose & Throat)',
+        nameAm: 'የጆሮ፣ የአፍንጫ እና የጉሮሮ (ENT) ሕክምና',
+        leadEn: 'Specialized evaluation of sinusitis, hearing conditions, tonsillitis, vertigo, and upper airway disorders.',
+        leadAm: 'የሳይነስ፣ የመስማት ችግር፣ የቶንሲል እና የጉሮሮ ህመሞች ልዩ ምርመራ።',
+        highlightsEn: ['Otoscopic & Sinus Diagnostics', 'Acute & Chronic Pharyngitis Care', 'Outpatient ENT Procedures']
+      },
+      {
+        code: '06',
+        nameEn: 'Dermatology',
+        nameAm: 'የቆዳ እና የአባላዘር ሕክምና',
+        leadEn: 'Medical dermatology for acute and chronic skin conditions, allergic dermatitis, and infectious dermatoses.',
+        leadAm: 'የተለያዩ የቆዳ ህመሞች፣ አለርጂ እና የቆዳ ኢንፌክሽኖች ልዩ ሕክምና።',
+        highlightsEn: ['Clinical Skin & Allergy Assessment', 'Targeted Topical & Systemic Therapy', 'Follow-Up Recovery Monitoring']
+      },
+      {
+        code: '07',
+        nameEn: 'Minor Surgery',
+        nameAm: 'አነስተኛ ቀዶ ጥገና',
+        leadEn: 'Sterile outpatient minor surgical procedures, wound suturing, abscess drainage, and post-operative dressing.',
+        leadAm: 'በንጹህ የቀዶ ጥገና ክፍል የሚሰጡ አነስተኛ ቀዶ ጥገናዎች፣ የቁስል ስፌት እና እንክብካቤ።',
+        highlightsEn: ['Sterile Outpatient Procedure Suite', 'Laceration Repair & Wound Care', 'Local Anesthesia & Rapid Recovery']
+      },
+      {
+        code: '08',
+        nameEn: 'Radiology & Laboratory (DRX X-Ray / 4D Ultrasound)',
+        nameAm: 'ራጅ እና ላቦራቶሪ (DRX X-Ray / 4D አልትራሳውንድ)',
+        leadEn: 'Next-generation DRX digital X-ray producing results in under 10 seconds alongside 4D Ultrasound and 24/7 clinical lab.',
+        leadAm: 'ውጤቱን ከ10 ሰከንድ ባነሰ ጊዜ የሚያወጣ DRX ዲጂታል ራጅ፣ 4D አልትራሳውንድ እና የ24/7 ላቦራቶሪ።',
+        highlightsEn: ['DRX Digital X-Ray (<10 Seconds)', '4D Ultrasound & Doppler Imaging', '24/7 Automated Clinical Laboratory']
+      },
+      {
+        code: '09',
+        nameEn: 'COVID-19 RT-PCR & Infectious Disease Care',
+        nameAm: 'የCOVID-19 RT-PCR ምርመራ እና ተላላፊ በሽታዎች ሕክምና',
+        leadEn: 'Certified COVID-19 RT-PCR swab testing, respiratory evaluation, and evidence-based infectious disease care.',
+        leadAm: 'የCOVID-19 RT-PCR ምርመራ፣ የመተንፈሻ አካላት ምርመራ እና የተላላፊ በሽታዎች ሕክምና።',
+        highlightsEn: ['Certified COVID-19 RT-PCR Testing', 'Respiratory & Pulse Oximetry Triage', 'Fast Digital Result Certification']
+      }
+    ];
+
+    const defaultDoctors = [
+      { id: 'doc1', name: 'Dr. Murad Mohammed', role: 'Senior Internal Medicine Specialist', schedule: 'Mon – Sat • 08:30 – 17:30', onDuty: true },
+      { id: 'doc2', name: 'Dr. Moges Kebebew', role: 'Consultant Internist & Gastroenterologist', schedule: 'Mon – Fri • 09:00 – 18:00', onDuty: true },
+      { id: 'doc3', name: 'Dr. Elias Gizaw', role: 'Internal Medicine & Cardiometabolic Care', schedule: 'Tue – Sun • 08:30 – 17:00', onDuty: true },
+      { id: 'doc4', name: 'Dr. Adefris Beyene', role: 'Attending Physician • 24/7 Acute Care', schedule: '24/7 Rotational Shift', onDuty: true },
+      { id: 'doc5', name: 'Dr. Assefa Tesfaye', role: 'Diagnostic Radiology & 4D Ultrasound', schedule: 'Mon – Sat • 08:00 – 18:00', onDuty: true }
+    ];
+
+    const defaultCoreReviews = [
+      {
+        id: 'core_rev_1',
+        author: 'Dr. Bereket Alemu',
+        dept: 'Radiology (DRX X-Ray & 4D Ultrasound)',
+        rating: 5,
+        text: 'My DRX digital X-ray result was ready in less than 10 seconds, and the physician explained every finding clearly. Having free Wi-Fi and clean rooms made the wait effortless.',
+        isCore: true
+      },
+      {
+        id: 'core_rev_2',
+        author: 'Hanna Mengistu',
+        dept: '24/7 General Internal Medicine',
+        rating: 5,
+        text: 'We brought my father in overnight for acute chest tightness and high blood pressure. The attending physician and nursing team stabilized him immediately with calm professionalism.',
+        isCore: true
+      },
+      {
+        id: 'core_rev_3',
+        author: 'Samuel Girma',
+        dept: 'Gastroenterology & Endocrinology',
+        rating: 5,
+        text: 'Clean facility right beside the Rwanda Embassy and very thorough specialist follow-up. Having 4D ultrasound, laboratory, and internal medicine under one roof saves hours.',
+        isCore: true
+      }
+    ];
+
+    const translations = {
+      en: {
+        navFacility: 'Facility',
+        navSpecialties: 'Departments',
+        navDoctors: 'Doctors & About',
+        navDiagnostics: 'Diagnostics',
+        navReviews: 'Reviews',
+        navLocation: 'Location',
+        controlsLabel: 'Controls',
+        controlsHeader: 'CLINIC PREFERENCES',
+        layoutModeLabel: 'Screen Mode',
+        langLabel: 'Language',
+        themeLabel: 'Appearance',
+        themeSub: 'Light or Dark mode',
+        clockFormatLabel: 'Time Format',
+        navBookBtn: 'Book Consultation',
+        dockSpecialties: 'Departments',
+        dockBook: 'Book Visit',
+        dockCall: 'Call 9424',
+        heroEyebrow: 'WELCOME TO ST. URAEL CLINIC • YOUR HEALTH... OUR MISSION',
+        heroHeadline: 'Your Health... Our Mission',
+        heroLead: 'Founded over 13 years ago and led by senior physicians, St. Urael offers 24/7 specialty internal medicine, clean examination and in-patient rooms, complimentary high-speed Wi-Fi, 4D Ultrasound, and a DRX digital X-ray system delivering results in under 10 seconds.',
+        heroBookBtn: 'Make an Appointment',
+        heroEmergencyBtn: 'Call 9424 / 094 046 4646',
+        heroCheckStatusBtn: 'Check Pass Status',
+        statExperienceLabel: 'Year Of Experience',
+        statServicesLabel: 'Total Services',
+        statDepartmentsLabel: 'Total Departments',
+        statDoctorsLabel: 'Number of Doctors',
+        facilityEyebrow: 'HOSPITAL ARCHITECTURE & CLINICAL SUITES',
+        facilityTitle: 'Designed for Calm, Precision & Round-the-Clock Care',
+        facilityLead: 'Explore our hospital exterior, 24-hour patient reception, inpatient observation suites, and automated diagnostic laboratories.',
+        specEyebrow: 'CLINICAL DEPARTMENTS & SUB-SPECIALTIES',
+        specTitle: 'Centers of Clinical Excellence',
+        specLead: 'Select any of our clinical departments—including Internal Medicine, Cardiology, Gastroenterology, Endocrinology, ENT, Dermatology, Minor Surgery, DRX Radiology, and COVID-19 RT-PCR & Infectious Disease Care—to review protocols and schedule a visit.',
+        doctorsEyebrow: 'PHYSICIAN ROSTER & CLINICAL SCHEDULES',
+        doctorsTitle: 'Led by Senior Ethiopian Internal Medicine Specialists',
+        doctorsLead: 'St. Urael Medical Service PLC was established over 13 years ago by three senior physicians committed to accurate diagnosis, ethical care, and continuous 24/7 medical availability.',
+        diagEyebrow: 'RAPID IMAGING & CLINICAL LABORATORY',
+        diagTitle: 'Precision Diagnostics Under One Roof',
+        diagLead: 'Equipped with a DRX digital X-ray system producing high-definition images in under 10 seconds, 4D Ultrasound, and a full automated hematology and clinical chemistry laboratory.',
+        reviewsEyebrow: 'VERIFIED PATIENT EXPERIENCES',
+        reviewsTitle: 'Patient Reflections & Feedback',
+        addReviewBtn: '+ Share Your Experience',
+        reviewFormTitle: 'Write a Patient Review',
+        revNameLabel: 'Your Name *',
+        revDeptLabel: 'Department Visited',
+        revRatingLabel: 'Rating',
+        revCommentLabel: 'Your Experience *',
+        revSubmitBtn: 'Publish Review',
+        locEyebrow: 'LOCATION & 24/7 DIRECT LINES',
+        locTitle: 'Rwanda Street, Beside Rwanda Embassy, Addis Ababa',
+        locLead: 'Open 24 hours a day, 7 days a week for urgent internal medicine consultations, rapid DRX X-ray imaging, 4D Ultrasound, and laboratory diagnostics.',
+        copyLandmarkBtn: 'Copy Landmark',
+        acceptBannerEyebrow: 'APPOINTMENT ACCEPTED BY CLINIC',
+        acceptBannerViewBtn: 'Open Notifications →',
+        acceptBannerCloseBtn: 'Dismiss',
+        notifBackBtn: 'Back to Clinic',
+        notifPageBarTitle: 'Notifications',
+        notifEyebrow: 'ST. URAEL RECEPTION • LIVE UPDATES',
+        notifPageTitle: 'Appointment Acceptance Notifications',
+        notifPageLead: 'View official acceptance confirmations from St. Urael Reception or look up your visit status using your Reference Code (STU-XXXX) or mobile phone number.',
+        notifRefreshBtn: '↻ Refresh',
+        statusCheckBtn: 'Check Status',
+        drawerTitle: 'Schedule Clinical Visit',
+        fieldPatientName: 'Patient Full Name *',
+        fieldPatientPhone: 'Mobile Phone (+251) *',
+        fieldDepartment: 'Clinical Department',
+        fieldDoctor: 'Preferred Physician',
+        fieldDate: 'Preferred Date',
+        fieldNotes: 'Symptoms or Diagnostic Request',
+        submitBookingBtn: 'Generate Digital Appointment Pass →'
+      },
+      am: {
+        navFacility: 'ሕንፃው',
+        navSpecialties: 'ክፍሎች',
+        navDoctors: 'ሐኪሞች',
+        navDiagnostics: 'ምርመራዎች',
+        navReviews: 'አስተያየቶች',
+        navLocation: 'አድራሻ',
+        controlsLabel: 'ቅንብሮች',
+        controlsHeader: 'የክሊኒክ ቅንብሮች',
+        layoutModeLabel: 'የስክሪን ሁኔታ',
+        langLabel: 'ቋንቋ',
+        themeLabel: 'ገጽታ',
+        themeSub: 'ብርሃን ወይም ጨለማ',
+        clockFormatLabel: 'የሰዓት አቆጣጠር',
+        navBookBtn: 'ቀጠሮ ይያዙ',
+        dockSpecialties: 'ክፍሎች',
+        dockBook: 'ቀጠሮ',
+        dockCall: '9424 ይደውሉ',
+        heroEyebrow: 'እንኳን ወደ ቅዱስ ዑራኤል ክሊኒክ በደህና መጡ • ጤናዎ ተልዕኳችን ነው',
+        heroHeadline: 'ጤናዎ ተልዕኳችን ነው',
+        heroLead: 'ከ13 ዓመታት በፊት በከፍተኛ ሐኪሞች የተመሰረተው ቅዱስ ዑራኤል ልዩ ክሊኒክ ንጹህ የምርመራ እና የተኝቶ ታካሚ ክፍሎች፣ ነጻ ፈጣን Wi-Fi፣ 4D አልትራሳውንድ እና ውጤቱን ከ10 ሰከንድ ባነሰ ጊዜ የሚያወጣ DRX ዲጂታል ራጅ አለው።',
+        heroBookBtn: 'ቀጠሮ ይያዙ',
+        heroEmergencyBtn: '9424 / 094 046 4646 ይደውሉ',
+        heroCheckStatusBtn: 'የቀጠሮ ሁኔታ ይመልከቱ',
+        statExperienceLabel: 'የሥራ ልምድ (ዓመት)',
+        statServicesLabel: 'ጠቅላላ አገልግሎቶች',
+        statDepartmentsLabel: 'ጠቅላላ ክፍሎች',
+        statDoctorsLabel: 'የሐኪሞች ብዛት',
+        facilityEyebrow: 'የሕክምና ሕንፃው እና ዘመናዊ ክፍሎች',
+        facilityTitle: 'ለምቾት፣ ለትክክለኛነት እና ለ24/7 እንክብካቤ የተገነባ',
+        facilityLead: 'የክሊኒካችንን ሕንፃ፣ የ24 ሰዓት መቀበያ፣ የተኝቶ ታካሚ ክፍሎች እና ዘመናዊ የላቦራቶሪ እና የራጅ ክፍሎችን ይመልከቱ።',
+        specEyebrow: 'የሕክምና ክፍሎች እና ስፔሻሊቲዎች',
+        specTitle: 'የልዩ ሕክምና ማዕከላት',
+        specLead: 'ከ9ኙ የሕክምና ክፍሎቻችን (የCOVID-19 RT-PCR ምርመራን ጨምሮ) አንዱን በመምረጥ ዝርዝር አገልግሎቱን ይመልከቱ እና ቀጠሮ ይያዙ።',
+        doctorsEyebrow: 'የሐኪሞች ዝርዝር እና የሥራ ሰዓት',
+        doctorsTitle: 'በከፍተኛ የውስጥ ደዌ ስፔሻሊስት ሐኪሞች የሚመራ',
+        doctorsLead: 'ቅዱስ ዑራኤል ሜዲካል ሰርቪስ ኃ/የተ/የግ/ማህበር ከ13 ዓመታት በፊት በሦስት ከፍተኛ ሐኪሞች የተመሰረተ የ24/7 የልዩ ሕክምና ተቋም ነው።',
+        diagEyebrow: 'ፈጣን ራጅ እና የክሊኒክ ላቦራቶሪ',
+        diagTitle: 'ትክክክለኛ ምርመራዎች በአንድ ጣሪያ ስር',
+        diagLead: 'ውጤቱን ከ10 ሰከንድ ባነሰ ጊዜ የሚያወጣ DRX ዲጂታል ራጅ፣ 4D አልትራሳውንድ እና ዘመናዊ የ24/7 ላቦራቶሪ አለን።',
+        reviewsEyebrow: 'የታካሚዎች ተሞክሮ',
+        reviewsTitle: 'የታካሚዎች አስተያየት',
+        addReviewBtn: '+ አስተያየትዎን ያጋሩ',
+        reviewFormTitle: 'አስተያየት ይጻፉ',
+        revNameLabel: 'ስምዎ *',
+        revDeptLabel: 'የታከሙበት ክፍል',
+        revRatingLabel: 'ደረጃ',
+        revCommentLabel: 'አስተያየትዎ *',
+        revSubmitBtn: 'አስተያየቱን አትም',
+        locEyebrow: 'አድራሻ እና የ24/7 ቀጥታ ስልኮች',
+        locTitle: 'ሩዋንዳ መንገድ፣ ከሩዋንዳ ኤምባሲ ጎን፣ አዲስ አበባ',
+        locLead: 'ለድንገተኛ የውስጥ ደዌ ሕክምና፣ ለፈጣን DRX ራጅ፣ ለ4D አልትራሳውንድ እና ለላቦራቶሪ ምርመራ በሳምንት 7 ቀን 24 ሰዓት ክፍት ነን።',
+        copyLandmarkBtn: 'አድራሻውን ቅዳ',
+        acceptBannerEyebrow: 'ቀጠሮዎ በክሊኒኩ ተቀባይነት አግኝቷል',
+        acceptBannerViewBtn: 'ማሳወቂያዎችን ክፈት →',
+        acceptBannerCloseBtn: 'ዝጋ',
+        notifBackBtn: 'ወደ ክሊኒኩ ተመለስ',
+        notifPageBarTitle: 'ማሳወቂያዎች',
+        notifEyebrow: 'ቅዱስ ዑራኤል መቀበያ • ቀጥታ መረጃ',
+        notifPageTitle: 'የቀጠሮ ተቀባይነት ማሳወቂያዎች',
+        notifPageLead: 'ከቅዱስ ዑራኤል መቀበያ የተላኩ የቀጠሮ ተቀባይነት ማረጋገጫዎችን ይመልከቱ ወይም በማጣቀሻ ኮድዎ (STU-XXXX) ወይም በስልክ ቁጥርዎ ይፈልጉ።',
+        notifRefreshBtn: '↻ አድስ',
+        statusCheckBtn: 'ሁኔታውን አሳይ',
+        drawerTitle: 'የሕክምና ቀጠሮ ይያዙ',
+        fieldPatientName: 'የታካሚ ሙሉ ስም *',
+        fieldPatientPhone: 'ሞባይል ስልክ (+251) *',
+        fieldDepartment: 'የሕክምና ክፍል',
+        fieldDoctor: 'የሚመርጡት ሐኪም',
+        fieldDate: 'የቀጠሮ ቀን',
+        fieldNotes: 'ተጨማሪ ማስታወሻ',
+        submitBookingBtn: 'ዲጂታል የቀጠሮ ካርድ አውጣ →'
+      }
+    };
+
+    function getCloudDbUrl() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEYS.cloudDbUrl);
+        return (stored || DEFAULT_CLOUD_DB_URL || '').replace(/\/+$/, '');
+      } catch (e) {
+        return DEFAULT_CLOUD_DB_URL.replace(/\/+$/, '');
+      }
+    }
+
+    function getCloudDbKey() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEYS.cloudDbKey);
+        return (stored || DEFAULT_CLOUD_DB_KEY || '').trim();
+      } catch (e) {
+        return DEFAULT_CLOUD_DB_KEY.trim();
+      }
+    }
+
+    async function pushCloudState() {
+      const baseUrl = getCloudDbUrl();
+      if (!baseUrl) return;
+      const payload = {
+        appointments: state.appointments,
+        doctors: state.doctors,
+        userReviews: state.userReviews,
+        removedCoreReviewIds: state.removedCoreReviewIds,
+        announcement: localStorage.getItem(STORAGE_KEYS.announcement) || '',
+        stats: JSON.parse(localStorage.getItem(STORAGE_KEYS.stats) || 'null'),
+        siteContent: getSavedSiteContent()
+      };
+
+      try {
+        if (baseUrl.includes('supabase.co')) {
+          const apiKey = getCloudDbKey();
+          if (!apiKey) return;
+          const headers = {
+            'Content-Type': 'application/json',
+            'apikey': apiKey,
+            'Prefer': 'resolution=merge-duplicates'
+          };
+          if (!apiKey.startsWith('sb_publishable_')) {
+            headers['Authorization'] = `Bearer ${apiKey}`;
+          }
+          await fetch(`${baseUrl}/rest/v1/clinic_state?on_conflict=id`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ id: 'main', payload })
+          });
+        } else {
+          await fetch(`${baseUrl}/st_urael_clinic.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (e) {}
+    }
+
+    async function pullCloudState() {
+      const baseUrl = getCloudDbUrl();
+      if (!baseUrl) return;
+      try {
+        let data = null;
+        if (baseUrl.includes('supabase.co')) {
+          const apiKey = getCloudDbKey();
+          if (!apiKey) return;
+          const headers = { 'apikey': apiKey };
+          if (!apiKey.startsWith('sb_publishable_')) {
+            headers['Authorization'] = `Bearer ${apiKey}`;
+          }
+          const res = await fetch(`${baseUrl}/rest/v1/clinic_state?id=eq.main&select=payload`, {
+            headers
+          });
+          if (!res.ok) return;
+          const rows = await res.json();
+          data = Array.isArray(rows) && rows[0] ? rows[0].payload : null;
+        } else {
+          const res = await fetch(`${baseUrl}/st_urael_clinic.json`);
+          if (!res.ok) return;
+          data = await res.json();
+        }
+        if (!data) return;
+
+        if (Array.isArray(data.appointments)) {
+          localStorage.setItem(STORAGE_KEYS.appointments, JSON.stringify(data.appointments));
+        }
+        if (Array.isArray(data.doctors)) {
+          localStorage.setItem(STORAGE_KEYS.doctors, JSON.stringify(data.doctors));
+        }
+        if (Array.isArray(data.userReviews)) {
+          localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(data.userReviews));
+        }
+        if (Array.isArray(data.removedCoreReviewIds)) {
+          localStorage.setItem(STORAGE_KEYS.removedCoreReviews, JSON.stringify(data.removedCoreReviewIds));
+        }
+        if (typeof data.announcement === 'string') {
+          localStorage.setItem(STORAGE_KEYS.announcement, data.announcement);
+        }
+        if (data.stats) {
+          localStorage.setItem(STORAGE_KEYS.stats, JSON.stringify(data.stats));
+        }
+        if (data.siteContent && typeof data.siteContent === 'object') {
+          localStorage.setItem(STORAGE_KEYS.siteContent, JSON.stringify(data.siteContent));
+        }
+
+        loadDoctorsFromStorage();
+        loadReviewsFromStorage();
+        applySavedClinicSettings();
+        renderFacilityGallery();
+        renderDoctorsRoster();
+        renderPublicReviews();
+        checkAndNotifyAcceptedPasses();
+      } catch (e) {}
+    }
+
+    function getSavedSiteContent() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.siteContent);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function handleImgFallback(imgEl, fallbackUrl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === 'true') return;
+      imgEl.dataset.fallbackApplied = 'true';
+      imgEl.src = fallbackUrl;
+    }
+
+    function showQuietToast(text) {
+      const el = document.getElementById('clinicToast');
+      const txt = document.getElementById('clinicToastText');
+      if (!el || !txt) return;
+      txt.textContent = text;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(window.__stUraelToastTimer);
+      window.__stUraelToastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    /**
+     * Automatic Mobile Vertical Mode Detection
+     */
+    function detectAndApplyViewportMode() {
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = document.documentElement.clientHeight || window.innerHeight;
+      const isMobileVertical = vw < 768 || (vh > vw && vw < 860);
+      document.documentElement.classList.toggle('mobile-vertical-mode', isMobileVertical);
+
+      const badge = document.getElementById('viewportModeBadge');
+      if (badge) {
+        badge.textContent = isMobileVertical
+          ? (state.lang === 'am' ? 'ራስ-ሰር • ሞባይል' : 'AUTO • MOBILE VERTICAL')
+          : (state.lang === 'am' ? 'ራስ-ሰር • ዴስክቶፕ' : 'AUTO • DESKTOP');
+      }
+    }
+
+    /**
+     * Header Scroll Behavior (Always Visible on Top)
+     */
+    function initStickyHeaderScroll() {
+      const header = document.getElementById('publicMainHeader');
+      if (!header) return;
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 36) {
+          header.classList.remove('bg-gradient-to-b', 'from-[#0F3D3E]', 'via-[#0F3D3E]/90', 'to-transparent');
+          header.classList.add('bg-[#0F3D3E]/95', 'backdrop-blur-xl', 'shadow-lg', 'border-b', 'border-white/10');
+        } else {
+          header.classList.add('bg-gradient-to-b', 'from-[#0F3D3E]', 'via-[#0F3D3E]/90', 'to-transparent');
+          header.classList.remove('bg-[#0F3D3E]/95', 'backdrop-blur-xl', 'shadow-lg', 'border-b', 'border-white/10');
+        }
+      }, { passive: true });
+    }
+
+    function setActiveNav(id) {
+      state.activeNav = id;
+      document.querySelectorAll('.top-nav-link').forEach((link) => {
+        const href = link.getAttribute('href');
+        link.classList.toggle('is-active', href === `#${id}`);
+      });
+    }
+
+    /**
+     * Controls Popover, Theme, Language & Clock
+     */
+    function toggleControlsMenu(event) {
+      if (event) event.stopPropagation();
+      const dropdown = document.getElementById('stUraelControlsDropdown');
+      const btn = document.getElementById('stUraelControlsBtn');
+      if (!dropdown) return;
+      const willOpen = dropdown.classList.contains('hidden');
+      dropdown.classList.toggle('hidden', !willOpen);
+      if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+
+    function closeControlsMenu() {
+      const dropdown = document.getElementById('stUraelControlsDropdown');
+      const btn = document.getElementById('stUraelControlsBtn');
+      if (dropdown) dropdown.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileNavDrawer')?.classList.toggle('hidden');
+    }
+
+    function syncControlsUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const lBtn = document.getElementById('themeLightBtn');
+      const dBtn = document.getElementById('themeDarkBtn');
+      if (lBtn && dBtn) {
+        lBtn.className = !isDark
+          ? 'px-3 py-1 rounded-full bg-[#0F3D3E] text-white cursor-pointer'
+          : 'px-3 py-1 rounded-full cursor-pointer';
+        dBtn.className = isDark
+          ? 'px-3 py-1 rounded-full bg-[#C9AE74] text-[#0B1110] cursor-pointer'
+          : 'px-3 py-1 rounded-full cursor-pointer';
+      }
+
+      const c24 = document.getElementById('clock24Btn');
+      const c12 = document.getElementById('clock12Btn');
+      if (c24 && c12) {
+        c24.className = !state.use12Hour
+          ? 'px-3 py-1 rounded-full bg-[#0F3D3E] dark:bg-[#C9AE74] text-white dark:text-[#0B1110] cursor-pointer'
+          : 'px-3 py-1 rounded-full cursor-pointer';
+        c12.className = state.use12Hour
+          ? 'px-3 py-1 rounded-full bg-[#0F3D3E] dark:bg-[#C9AE74] text-white dark:text-[#0B1110] cursor-pointer'
+          : 'px-3 py-1 rounded-full cursor-pointer';
+      }
+
+      const enBtn = document.getElementById('langEnBtn');
+      const amBtn = document.getElementById('langAmBtn');
+      if (enBtn && amBtn) {
+        enBtn.className = state.lang === 'en'
+          ? 'px-3 py-1 rounded-full bg-[#0F3D3E] dark:bg-[#C9AE74] text-white dark:text-[#0B1110] cursor-pointer'
+          : 'px-3 py-1 rounded-full cursor-pointer';
+        amBtn.className = state.lang === 'am'
+          ? 'px-3 py-1 rounded-full bg-[#0F3D3E] dark:bg-[#C9AE74] text-white dark:text-[#0B1110] cursor-pointer'
+          : 'px-3 py-1 rounded-full cursor-pointer';
+      }
+    }
+
+    function setThemeMode(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      try { localStorage.setItem('st_urael_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      syncControlsUI();
+    }
+
+    function setTimeFormat(use12) {
+      state.use12Hour = Boolean(use12);
+      try { localStorage.setItem('st_urael_time_12h', state.use12Hour ? '1' : '0'); } catch (e) {}
+      syncControlsUI();
+      updateEatClock();
+    }
+
+    function updateEatClock() {
+      try {
+        const formatted = new Intl.DateTimeFormat(state.use12Hour ? 'en-US' : 'en-GB', {
+          timeZone: 'Africa/Addis_Ababa',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: state.use12Hour
+        }).format(new Date());
+
+        const topEl = document.getElementById('eatClockTop');
+        const menuEl = document.getElementById('eatClockMenu');
+        if (topEl) topEl.textContent = `(${formatted})`;
+        if (menuEl) menuEl.textContent = `EAT ${formatted}`;
+      } catch (e) {}
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang === 'am' ? 'am' : 'en';
+      document.documentElement.lang = state.lang;
+      const dict = translations[state.lang] || translations.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      if (state.lang === 'en') {
+        applySavedClinicSettings();
+      }
+      syncControlsUI();
+      detectAndApplyViewportMode();
+      renderFacilityGallery();
+      renderSpecialties();
+      renderDoctorsRoster();
+      renderPublicReviews();
+    }
+
+    /**
+     * Facility Gallery, Departments & Doctors Rendering
+     */
+    function renderFacilityGallery() {
+      const grid = document.getElementById('facilityGalleryGrid');
+      if (!grid) return;
+      const isAm = state.lang === 'am';
+      const custom = getSavedSiteContent();
+      const customGallery = custom && Array.isArray(custom.gallery) ? custom.gallery : null;
+
+      grid.innerHTML = facilityGallery.map((item, idx) => {
+        const cItem = customGallery && customGallery[idx] ? customGallery[idx] : null;
+        const title = isAm ? item.titleAm : (cItem && cItem.title ? cItem.title : item.titleEn);
+        const sub = isAm ? item.subAm : (cItem && cItem.sub ? cItem.sub : item.subEn);
+        const imgSrc = cItem && cItem.img ? cItem.img : item.img;
+
+        return `
+          <figure class="porcelain-surface p-3 overflow-hidden group">
+            <div class="rounded-xl overflow-hidden aspect-[4/3] bg-zinc-100 dark:bg-zinc-900">
+              <img
+                src="${imgSrc}"
+                onerror="handleImgFallback(this, '${item.fallback}')"
+                alt="${title}"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </div>
+            <figcaption class="pt-4 px-1.5 pb-1">
+              <h3 class="font-editorial text-base font-bold">${title}</h3>
+              <p class="text-xs text-[#4A5568] dark:text-[#B8C2BF] mt-1 leading-relaxed">${sub}</p>
+            </figcaption>
+          </figure>
+        `;
+      }).join('');
+    }
+
+    function selectSpecialty(idx) {
+      state.selectedSpecIndex = idx;
+      renderSpecialties();
+      if (document.documentElement.classList.contains('mobile-vertical-mode')) {
+        document.getElementById('specialtyDetailPanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function renderSpecialties() {
+      const listEl = document.getElementById('specialtyIndexList');
+      const detailEl = document.getElementById('specialtyDetailPanel');
+      if (!listEl || !detailEl) return;
+      const isAm = state.lang === 'am';
+
+      listEl.innerHTML = specialtiesData.map((spec, idx) => {
+        const active = idx === state.selectedSpecIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectSpecialty(${idx})"
+            class="w-full p-4 rounded-2xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
+              active
+                ? 'bg-[#0F3D3E] text-[#FAF9F6] border-[#0F3D3E] shadow-md'
+                : 'bg-white dark:bg-[#111917] hairline-border hover:border-[#B89B5E]'
+            }"
+          >
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-extrabold ${active ? 'text-[#C9AE74]' : 'text-[#B89B5E]'}">${spec.code}</span>
+              <span class="font-editorial text-sm font-bold">${isAm ? spec.nameAm : spec.nameEn}</span>
+            </div>
+            <span class="text-xs ${active ? 'text-[#C9AE74]' : 'opacity-50'}">→</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeSpec = specialtiesData[state.selectedSpecIndex] || specialtiesData[0];
+      const title = isAm ? activeSpec.nameAm : activeSpec.nameEn;
+      const lead = isAm ? activeSpec.leadAm : activeSpec.leadEn;
+
+      detailEl.innerHTML = `
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] uppercase text-[#B89B5E] dark:text-[#C9AE74]">
+            <span>DEPARTMENT ${activeSpec.code}</span>
+            <span>•</span>
+            <span>ST. URAEL SPECIALTY CLINIC</span>
+          </div>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-extrabold">${title}</h3>
+          <p class="text-sm text-[#4A5568] dark:text-[#B8C2BF] leading-relaxed">${lead}</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          ${activeSpec.highlightsEn.map((hl) => `
+            <div class="p-3.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B1110] border hairline-border text-xs font-semibold">
+              ✓ ${hl}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-4 border-t hairline-border">
+          <button
+            type="button"
+            onclick="openBookingDrawer('${activeSpec.nameEn.replace(/'/g, "\\'")}')"
+            class="px-6 py-3.5 rounded-full bg-[#0F3D3E] dark:bg-[#C9AE74] text-[#FAF9F6] dark:text-[#0B1110] text-xs font-bold uppercase tracking-wider cursor-pointer"
+          >
+            ${isAm ? 'በዚህ ክፍል ቀጠሮ ይያዙ →' : 'Book This Department →'}
+          </button>
+          <a
+            href="tel:9424"
+            class="px-5 py-3.5 rounded-full border hairline-border text-xs font-bold uppercase tracking-wider"
+          >
+            Call 9424
+          </a>
+        </div>
+      `;
+    }
+
+    function loadDoctorsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.doctors);
+        state.doctors = raw ? JSON.parse(raw) : [...defaultDoctors];
+      } catch (e) {
+        state.doctors = [...defaultDoctors];
+      }
+    }
+
+    function renderDoctorsRoster() {
+      const grid = document.getElementById('doctorsRosterGrid');
+      if (!grid) return;
+      const isAm = state.lang === 'am';
+
+      grid.innerHTML = state.doctors.map((doc) => `
+        <article class="porcelain-surface p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                doc.onDuty
+                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+                  : 'bg-zinc-500/15 text-zinc-600 dark:text-zinc-400'
+              }">
+                ${doc.onDuty ? (isAm ? '● በሥራ ላይ' : '● On Duty') : (isAm ? '○ እረፍት ላይ' : '○ Off Duty')}
+              </span>
+            </div>
+            <h3 class="font-editorial text-base font-extrabold">${doc.name}</h3>
+            <p class="text-xs font-medium text-[#0F3D3E] dark:text-[#C9AE74]">${doc.role}</p>
+            <p class="text-[11px] text-[#4A5568] dark:text-[#B8C2BF]">${doc.schedule}</p>
+          </div>
+
+          <button
+            type="button"
+            onclick="openBookingDrawer('General Internal Medicine', '${doc.name.replace(/'/g, "\\'")}')"
+            class="w-full py-2.5 rounded-full border hairline-border hover:border-[#0F3D3E] text-xs font-bold uppercase tracking-wider cursor-pointer"
+          >
+            ${isAm ? 'ቀጠሮ ይያዙ' : 'Request Physician'}
+          </button>
+        </article>
+      `).join('');
+    }
+
+    /**
+     * Reviews Management (Add & Remove Only Own Review in Public Mode)
+     */
+    function loadReviewsFromStorage() {
+      try {
+        state.userReviews = JSON.parse(localStorage.getItem(STORAGE_KEYS.reviews) || '[]');
+        state.removedCoreReviewIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.removedCoreReviews) || '[]');
+        state.myReviewIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.myReviewIds) || '[]');
+      } catch (e) {
+        state.userReviews = [];
+        state.removedCoreReviewIds = [];
+        state.myReviewIds = [];
+      }
+    }
+
+    function saveReviewsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(state.userReviews));
+        localStorage.setItem(STORAGE_KEYS.removedCoreReviews, JSON.stringify(state.removedCoreReviewIds));
+        localStorage.setItem(STORAGE_KEYS.myReviewIds, JSON.stringify(state.myReviewIds));
+      } catch (e) {}
+      pushCloudState();
+    }
+
+    function getActiveReviews() {
+      const visibleCore = defaultCoreReviews.filter((r) => !state.removedCoreReviewIds.includes(r.id));
+      return [...state.userReviews, ...visibleCore];
+    }
+
+    function togglePublicReviewForm() {
+      document.getElementById('publicReviewForm')?.classList.toggle('hidden');
+    }
+
+    function submitPublicReview(event) {
+      event.preventDefault();
+      const author = document.getElementById('revAuthorInput')?.value.trim();
+      const dept = document.getElementById('revDeptInput')?.value.trim() || 'Outpatient Consultation';
+      const rating = Number(document.getElementById('revRatingInput')?.value || 5);
+      const text = document.getElementById('revTextInput')?.value.trim();
+      if (!author || !text) return;
+
+      const id = `usr_rev_${Date.now()}`;
+      state.userReviews.unshift({ id, author, dept, rating, text, isCore: false });
+      state.myReviewIds.push(id);
+      saveReviewsToStorage();
+
+      event.target.reset();
+      togglePublicReviewForm();
+      renderPublicReviews();
+      showQuietToast(state.lang === 'am' ? 'አስተያየትዎ ታትሟል' : 'Your review has been published');
+    }
+
+    function removeMyOwnReview(reviewId) {
+      if (!state.myReviewIds.includes(reviewId)) return;
+      state.userReviews = state.userReviews.filter((r) => r.id !== reviewId);
+      state.myReviewIds = state.myReviewIds.filter((id) => id !== reviewId);
+      saveReviewsToStorage();
+      renderPublicReviews();
+      showQuietToast(state.lang === 'am' ? 'አስተያየትዎ ተሰርዟል' : 'Your review was removed');
+    }
+
+    function renderPublicReviews() {
+      const grid = document.getElementById('patientReviewsGrid');
+      if (!grid) return;
+      const isAm = state.lang === 'am';
+      const items = getActiveReviews();
+
+      grid.innerHTML = items.map((rev) => {
+        const isMine = state.myReviewIds.includes(rev.id);
+        const stars = '★'.repeat(rev.rating) + '☆'.repeat(Math.max(0, 5 - rev.rating));
+        return `
+          <article class="porcelain-surface p-6 sm:p-7 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-editorial text-base font-extrabold">${rev.author}</div>
+                <div class="text-xs tracking-wider text-[#B89B5E] dark:text-[#C9AE74]">${stars}</div>
+              </div>
+              <p class="text-sm text-[#4A5568] dark:text-[#B8C2BF] leading-relaxed">“${rev.text}”</p>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t hairline-border text-xs">
+              <span class="text-[#4A5568] dark:text-[#B8C2BF]">${rev.dept}</span>
+              ${
+                isMine
+                  ? `<button type="button" onclick="removeMyOwnReview('${rev.id}')" class="text-red-600 dark:text-red-400 font-bold hover:underline cursor-pointer">${isAm ? 'አስተያየቴን አጥፋ' : 'Remove My Review'}</button>`
+                  : `<span class="font-bold text-[#0F3D3E] dark:text-[#C9AE74]">${isAm ? 'የተረጋገጠ' : 'Verified Patient'}</span>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function copyClinicLandmark() {
+      const ta = document.createElement('textarea');
+      ta.value = 'St. Urael Internal Medicine Specialty Clinic — Rwanda St., beside Rwanda Embassy, Addis Ababa (Tel: 9424 / 094 046 4646)';
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showQuietToast(state.lang === 'am' ? 'አድራሻው ተቀድቷል' : 'Clinic landmark copied');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function applySavedClinicSettings() {
+      try {
+        const custom = getSavedSiteContent();
+        const notice = custom && custom.announcement !== undefined
+          ? (custom.announcementActive === false ? '' : custom.announcement)
+          : (localStorage.getItem(STORAGE_KEYS.announcement) || '');
+
+        const bar = document.getElementById('publicClinicAnnouncementBar');
+        const txt = document.getElementById('publicClinicAnnouncementText');
+        if (bar && txt) {
+          txt.textContent = notice;
+          bar.classList.toggle('hidden', !notice);
+        }
+
+        const statsRaw = localStorage.getItem(STORAGE_KEYS.stats);
+        const s = statsRaw ? JSON.parse(statsRaw) : {};
+        if (document.getElementById('heroStatExp')) {
+          document.getElementById('heroStatExp').textContent = (custom && custom.statExp) || s.exp || '9';
+        }
+        if (document.getElementById('heroStatServices')) {
+          document.getElementById('heroStatServices').textContent = (custom && custom.statSrv) || s.srv || '2';
+        }
+        if (document.getElementById('heroStatDepts')) {
+          document.getElementById('heroStatDepts').textContent = (custom && custom.statDept) || s.dept || '6';
+        }
+        if (document.getElementById('heroStatDoctors')) {
+          document.getElementById('heroStatDoctors').textContent = (custom && custom.statDoc) || s.doc || '3';
+        }
+
+        if (!custom) return;
+
+        if (custom.heroBgImg) {
+          const heroImg = document.getElementById('heroClinicBgImg');
+          if (heroImg && heroImg.src !== custom.heroBgImg) {
+            heroImg.dataset.fallbackApplied = 'false';
+            heroImg.src = custom.heroBgImg;
+          }
+        }
+
+        if (state.lang === 'en') {
+          const setTxt = (id, val) => {
+            const el = document.getElementById(id);
+            if (el && val) el.textContent = val;
+          };
+          setTxt('heroEyebrowText', custom.heroEyebrow);
+          setTxt('heroHeadlineText', custom.heroHeadline);
+          setTxt('heroLeadText', custom.heroLead);
+          setTxt('facilityTitleText', custom.facilityTitle);
+          setTxt('facilityLeadText', custom.facilityLead);
+          setTxt('specTitleText', custom.specTitle);
+          setTxt('specLeadText', custom.specLead);
+          setTxt('doctorsTitleText', custom.doctorsTitle);
+          setTxt('doctorsLeadText', custom.doctorsLead);
+          setTxt('visionMissionText', custom.visionMissionText);
+          setTxt('diagTitleText', custom.diagTitle);
+          setTxt('diagLeadText', custom.diagLead);
+          setTxt('locTitleText', custom.locTitle);
+          setTxt('locLeadText', custom.locLead);
+        }
+
+        if (custom.shortCode) {
+          const scEl = document.getElementById('locShortCodeVal');
+          const scLink = document.getElementById('locShortCodeLink');
+          if (scEl) scEl.textContent = custom.shortCode;
+          if (scLink) scLink.href = `tel:${custom.shortCode.replace(/\s+/g, '')}`;
+        }
+        if (custom.primaryPhone) {
+          const pEl = document.getElementById('locPrimaryPhoneVal');
+          const pLink = document.getElementById('locPrimaryPhoneLink');
+          if (pEl) pEl.textContent = custom.primaryPhone;
+          if (pLink) pLink.href = `tel:${custom.primaryPhone.replace(/\s+/g, '')}`;
+        }
+        if (custom.secondaryPhone) {
+          const sEl = document.getElementById('locSecondaryPhoneVal');
+          const sLink = document.getElementById('locSecondaryPhoneLink');
+          if (sEl) sEl.textContent = custom.secondaryPhone;
+          if (sLink) sLink.href = `tel:${custom.secondaryPhone.replace(/\s+/g, '')}`;
+        }
+        if (custom.landlinePhone) {
+          const lEl = document.getElementById('locLandlineVal');
+          const lLink = document.getElementById('locLandlineLink');
+          if (lEl) lEl.textContent = custom.landlinePhone;
+          if (lLink) lLink.href = `tel:${custom.landlinePhone.replace(/\s+/g, '')}`;
+        }
+      } catch (e) {}
+    }
+
+    /**
+     * Appointments Storage, Digital Pass & Live Acceptance Notification System
+     */
+    function loadAppointmentsFromStorage() {
+      try {
+        state.appointments = JSON.parse(localStorage.getItem(STORAGE_KEYS.appointments) || '[]');
+        state.myPassRefs = JSON.parse(localStorage.getItem(STORAGE_KEYS.myPassRefs) || '[]');
+      } catch (e) {
+        state.appointments = [];
+        state.myPassRefs = [];
+      }
+    }
+
+    function saveAppointmentsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.appointments, JSON.stringify(state.appointments));
+        localStorage.setItem(STORAGE_KEYS.myPassRefs, JSON.stringify(state.myPassRefs));
+      } catch (e) {}
+      pushCloudState();
+    }
+
+    function formatPassMessage(appt) {
+      return [
+        'St. Urael Internal Medicine Specialty Clinic',
+        `Reference: ${appt.ref}`,
+        `Status: ${appt.status === 'Confirmed' ? 'ACCEPTED & CONFIRMED' : appt.status}`,
+        `Patient: ${appt.patientName}`,
+        `Phone: ${appt.phone}`,
+        `Department: ${appt.department}`,
+        `Physician: ${appt.doctor}`,
+        `Date: ${appt.date}`
+      ].join('\n');
+    }
+
+    function openBookingDrawer(deptName = 'General Internal Medicine', doctorName = '') {
+      resetBookingDrawer();
+      const deptSel = document.getElementById('bookDepartment');
+      const docSel = document.getElementById('bookDoctor');
+      const dateInp = document.getElementById('bookDate');
+
+      if (deptSel && deptName) {
+        const match = Array.from(deptSel.options).find((o) => o.value.toLowerCase().includes(deptName.toLowerCase()));
+        if (match) deptSel.value = match.value;
+      }
+      if (docSel && doctorName) {
+        const matchDoc = Array.from(docSel.options).find((o) => o.value.toLowerCase().includes(doctorName.toLowerCase()));
+        if (matchDoc) docSel.value = matchDoc.value;
+      }
+      if (dateInp && !dateInp.value) {
+        dateInp.value = new Date().toISOString().split('T')[0];
+      }
+
+      const backdrop = document.getElementById('bookingBackdrop');
+      const drawer = document.getElementById('bookingDrawer');
+      if (backdrop) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => backdrop.classList.remove('opacity-0'));
+      }
+      if (drawer) {
+        drawer.classList.remove('translate-y-full', 'sm:translate-x-full');
+      }
+    }
+
+    function closeBookingDrawer() {
+      const backdrop = document.getElementById('bookingBackdrop');
+      const drawer = document.getElementById('bookingDrawer');
+      if (drawer) drawer.classList.add('translate-y-full', 'sm:translate-x-full');
+      if (backdrop) {
+        backdrop.classList.add('opacity-0');
+        setTimeout(() => backdrop.classList.add('hidden'), 300);
+      }
+    }
+
+    function resetBookingDrawer() {
+      document.getElementById('issuedPassPanel')?.classList.add('hidden');
+      document.getElementById('patientBookingForm')?.classList.remove('hidden');
+    }
+
+    function submitAppointmentBooking(event) {
+      event.preventDefault();
+      const patientName = document.getElementById('bookPatientName')?.value.trim();
+      const phone = document.getElementById('bookPatientPhone')?.value.trim();
+      const department = document.getElementById('bookDepartment')?.value || 'General Internal Medicine';
+      const doctor = document.getElementById('bookDoctor')?.value || 'First Available Specialist';
+      const date = document.getElementById('bookDate')?.value || new Date().toISOString().split('T')[0];
+      const notes = document.getElementById('bookNotes')?.value.trim() || '';
+
+      if (!patientName || !phone) return;
+
+      const ref = `STU-${Math.floor(1000 + Math.random() * 9000)}`;
+      const appt = {
+        ref,
+        patientName,
+        phone,
+        department,
+        doctor,
+        date,
+        notes,
+        status: 'Pending',
+        createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        acceptedAt: ''
+      };
+
+      state.appointments.unshift(appt);
+      state.myPassRefs.unshift(ref);
+      state.issuedPass = appt;
+      saveAppointmentsToStorage();
+
+      openSpecificPassCard(ref);
+      showQuietToast(state.lang === 'am' ? `የቀጠሮ ኮድ ${ref} ተዘጋጅቷል` : `Digital Pass ${ref} generated`);
+    }
+
+    function openSpecificPassCard(ref) {
+      const appt = state.appointments.find((a) => a.ref === ref);
+      if (!appt) return;
+      state.issuedPass = appt;
+
+      document.getElementById('patientBookingForm')?.classList.add('hidden');
+      document.getElementById('issuedPassPanel')?.classList.remove('hidden');
+
+      document.getElementById('passRefCode').textContent = appt.ref;
+      document.getElementById('passPatientVal').textContent = appt.patientName;
+      document.getElementById('passPhoneVal').textContent = appt.phone;
+      document.getElementById('passDeptVal').textContent = appt.department;
+      document.getElementById('passDocDateVal').textContent = `${appt.doctor} • ${appt.date}`;
+
+      syncIssuedPassCardUI(appt);
+    }
+
+    function syncIssuedPassCardUI(appt) {
+      const fresh = state.appointments.find((a) => a.ref === appt.ref) || appt;
+      const pill = document.getElementById('passLiveStatusPill');
+      const note = document.getElementById('passAcceptanceBannerNote');
+      const waLink = document.getElementById('passWhatsappLink');
+      const smsLink = document.getElementById('passSmsLink');
+
+      if (pill) {
+        if (fresh.status === 'Confirmed') {
+          pill.className = 'px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold';
+          pill.textContent = '✓ Accepted by Clinic';
+        } else {
+          pill.className = 'px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold';
+          pill.textContent = '⏳ Pending Acceptance';
+        }
+      }
+
+      if (note) {
+        note.textContent = fresh.status === 'Confirmed'
+          ? `Confirmed by St. Urael Reception${fresh.acceptedAt ? ` at ${fresh.acceptedAt}` : ''}. Please arrive 10 minutes early at Rwanda St., beside Rwanda Embassy.`
+          : 'Submitted to St. Urael Reception. Tap the bell icon in the top bar anytime to view your live acceptance confirmation.';
+      }
+
+      const msg = formatPassMessage(fresh);
+      if (waLink) waLink.href = `https://wa.me/251940464646?text=${encodeURIComponent(msg)}`;
+      if (smsLink) smsLink.href = `sms:+251940464646?body=${encodeURIComponent(msg)}`;
+    }
+
+    function checkAndNotifyAcceptedPasses() {
+      loadAppointmentsFromStorage();
+      const acceptedMine = state.appointments.filter(
+        (a) => state.myPassRefs.includes(a.ref) && a.status === 'Confirmed'
+      );
+
+      const heroDot = document.getElementById('heroAcceptedDot');
+      const bellDot = document.getElementById('notificationBellDot');
+      if (heroDot) heroDot.classList.toggle('hidden', acceptedMine.length === 0);
+
+      if (state.issuedPass) {
+        syncIssuedPassCardUI(state.issuedPass);
+      }
+
+      const notifView = document.getElementById('notificationsPageView');
+      if (notifView && !notifView.classList.contains('hidden')) {
+        renderNotificationsPage();
+      }
+
+      const unacknowledged = acceptedMine.find((a) => !state.acknowledgedAcceptedRefs.includes(a.ref));
+      if (bellDot) {
+        bellDot.classList.toggle('hidden', !unacknowledged);
+      }
+
+      if (unacknowledged) {
+        state.bannerPassRef = unacknowledged.ref;
+        const banner = document.getElementById('patientAcceptanceBanner');
+        const titleEl = document.getElementById('acceptBannerTitle');
+        const subEl = document.getElementById('acceptBannerSub');
+        const isAm = state.lang === 'am';
+
+        if (titleEl) {
+          titleEl.textContent = isAm
+            ? `${unacknowledged.patientName} — ቀጠሮዎ (${unacknowledged.ref}) ተቀባይነት አግኝቷል!`
+            : `${unacknowledged.patientName} — Your Visit (${unacknowledged.ref}) Is Accepted!`;
+        }
+        if (subEl) {
+          subEl.textContent = `${unacknowledged.department} • ${unacknowledged.doctor} (${unacknowledged.date})`;
+        }
+        if (banner) {
+          banner.classList.remove('hidden');
+        }
+      }
+    }
+
+    function dismissAcceptanceBanner() {
+      if (state.bannerPassRef && !state.acknowledgedAcceptedRefs.includes(state.bannerPassRef)) {
+        state.acknowledgedAcceptedRefs.push(state.bannerPassRef);
+      }
+      document.getElementById('patientAcceptanceBanner')?.classList.add('hidden');
+      document.getElementById('notificationBellDot')?.classList.add('hidden');
+    }
+
+    function viewAcceptedPassFromBanner() {
+      dismissAcceptanceBanner();
+      openNotificationsPage();
+    }
+
+    /**
+     * Dedicated Patient Notifications Page Handlers
+     */
+    function openNotificationsPage() {
+      closeControlsMenu();
+      closeBookingDrawer();
+      document.getElementById('publicClinicView')?.classList.add('hidden');
+      document.getElementById('notificationsPageView')?.classList.remove('hidden');
+
+      state.appointments.forEach((a) => {
+        if (state.myPassRefs.includes(a.ref) && a.status === 'Confirmed' && !state.acknowledgedAcceptedRefs.includes(a.ref)) {
+          state.acknowledgedAcceptedRefs.push(a.ref);
+        }
+      });
+      document.getElementById('patientAcceptanceBanner')?.classList.add('hidden');
+      document.getElementById('notificationBellDot')?.classList.add('hidden');
+
+      loadAppointmentsFromStorage();
+      renderNotificationsPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeNotificationsPage() {
+      document.getElementById('notificationsPageView')?.classList.add('hidden');
+      document.getElementById('publicClinicView')?.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setNotifPageFilter(filterVal) {
+      state.notifPageFilter = filterVal;
+      document.querySelectorAll('[data-notif-filter]').forEach((btn) => {
+        const active = btn.getAttribute('data-notif-filter') === filterVal;
+        btn.className = active
+          ? 'px-4 py-1.5 rounded-full bg-[#0F3D3E] text-[#FAF9F6] dark:bg-[#C9AE74] dark:text-[#0B1110] text-xs font-semibold cursor-pointer'
+          : 'px-4 py-1.5 rounded-full border hairline-border text-xs font-semibold hover:border-[#0F3D3E] cursor-pointer';
+      });
+      renderNotificationsPage();
+    }
+
+    function handleNotifPageSearch(event) {
+      event.preventDefault();
+      renderNotificationsPage();
+    }
+
+    async function refreshNotificationsPage() {
+      await pullCloudState();
+      loadAppointmentsFromStorage();
+      renderNotificationsPage();
+      showQuietToast(state.lang === 'am' ? 'ማሳወቂያዎች ታድሰዋል' : 'Notifications refreshed');
+    }
+
+    function renderNotificationsPage() {
+      const feed = document.getElementById('notificationsPageFeed');
+      if (!feed) return;
+      const isAm = state.lang === 'am';
+      const query = (document.getElementById('notifPageSearchInput')?.value || '').trim();
+      const digitsQ = query.replace(/\D/g, '');
+      const cleanQ = query.toLowerCase();
+
+      let items = [];
+      if (query) {
+        items = state.appointments.filter((appt) => {
+          const refMatch = appt.ref.toLowerCase().includes(cleanQ);
+          const phoneMatch = digitsQ.length >= 4 && appt.phone.replace(/\D/g, '').includes(digitsQ);
+          const nameMatch = appt.patientName.toLowerCase().includes(cleanQ);
+          return refMatch || phoneMatch || nameMatch;
+        });
+      } else if (state.myPassRefs.length) {
+        items = state.appointments.filter((appt) => state.myPassRefs.includes(appt.ref));
+      } else {
+        items = state.appointments.filter((appt) => appt.status === 'Confirmed');
+      }
+
+      if (state.notifPageFilter !== 'all') {
+        items = items.filter((appt) => appt.status === state.notifPageFilter);
+      }
+
+      if (!items.length) {
+        feed.innerHTML = `
+          <div class="porcelain-surface p-8 sm:p-10 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-[#0F3D3E]/10 dark:bg-[#C9AE74]/15 text-[#0F3D3E] dark:text-[#C9AE74] flex items-center justify-center mx-auto">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </div>
+            <div class="font-editorial text-lg font-bold">
+              ${isAm ? 'ምንም ማሳወቂያ አልተገኘም' : 'No Matching Notifications Found'}
+            </div>
+            <p class="text-xs text-[#4A5568] dark:text-[#B8C2BF] max-w-md mx-auto leading-relaxed">
+              ${isAm
+                ? 'የቀጠሮ ማጣቀሻ ኮድዎን (STU-XXXX) ወይም ስልክ ቁጥርዎን ከላይ ያስገቡ ወይም አዲስ የሕክምና ቀጠሮ ይያዙ።'
+                : 'Enter your Appointment Reference Code (STU-XXXX) or mobile phone number above to check your acceptance status, or schedule a new visit.'}
+            </p>
+            <button
+              type="button"
+              onclick="closeNotificationsPage(); openBookingDrawer('General Internal Medicine');"
+              class="px-6 py-3 rounded-full bg-[#0F3D3E] dark:bg-[#C9AE74] text-[#FAF9F6] dark:text-[#0B1110] text-xs font-bold uppercase tracking-wider cursor-pointer"
+            >
+              ${isAm ? 'ቀጠሮ ይያዙ' : 'Make an Appointment'}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = items.map((appt) => {
+        const isAccepted = appt.status === 'Confirmed';
+        const isCompleted = appt.status === 'Completed';
+        const msg = formatPassMessage(appt);
+        const waHref = `https://wa.me/251940464646?text=${encodeURIComponent(msg)}`;
+        const smsHref = `sms:+251940464646?body=${encodeURIComponent(msg)}`;
+
+        const badgeClass = isAccepted
+          ? 'bg-emerald-600 text-white'
+          : isCompleted
+            ? 'bg-[#0F3D3E] text-white'
+            : 'bg-amber-500/15 text-amber-700 dark:text-amber-300';
+
+        const statusHeadline = isAccepted
+          ? (isAm ? '✓ ቀጠሮዎ በቅዱስ ዑራኤል መቀበያ ተቀባይነት አግኝቷል' : '✓ ACCEPTED & CONFIRMED BY ST. URAEL RECEPTION')
+          : isCompleted
+            ? (isAm ? 'የሕክምና ጉብኝትዎ ተጠናቋል' : 'CLINICAL VISIT COMPLETED')
+            : (isAm ? '⏳ የመቀበያ ማረጋገጫ በመጠባበቅ ላይ' : '⏳ AWAITING CLINIC ACCEPTANCE');
+
+        const statusBody = isAccepted
+          ? (isAm
+              ? `ውድ ${appt.patientName}፣ ቀጠሮዎ (${appt.ref}) ተቀባይነት አግኝቷል${appt.acceptedAt ? ` (${appt.acceptedAt})` : ''}። እባክዎ ከቀጠሮዎ 10 ደቂቃ ቀደም ብለው ሩዋንዳ መንገድ ከሩዋንዳ ኤምባሲ ጎን በሚገኘው መቀበያ ክፍል ይገኙ።`
+              : `Dear ${appt.patientName}, your appointment (${appt.ref}) has been officially ACCEPTED${appt.acceptedAt ? ` at ${appt.acceptedAt}` : ''}. Please arrive 10 minutes early at Rwanda St., beside Rwanda Embassy, Addis Ababa.`)
+          : isCompleted
+            ? (isAm ? 'ይህ ጉብኝት ተጠናቋል። ስለመረጡን እናመሰግናለን።' : 'This appointment has been marked completed. Thank you for choosing St. Urael.')
+            : (isAm
+                ? 'ጥያቄዎ ለመቀበያ ክፍል ደርሷል። ክሊኒኩ ሲያጸድቀው የማረጋገጫ መልእክቱ እዚህ ይታያል።'
+                : 'Your request has been received by our front desk. As soon as reception accepts your slot, your confirmation answer will appear here.');
+
+        return `
+          <article class="porcelain-surface p-6 sm:p-7 space-y-5 ${isAccepted ? 'border-2 border-emerald-600/50' : ''}">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b hairline-border pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full ${isAccepted ? 'bg-emerald-600 text-white' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'} flex items-center justify-center font-bold text-sm shrink-0">
+                  ${isAccepted ? '✓' : '⏳'}
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold tracking-[0.16em] uppercase ${isAccepted ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}">
+                    ${statusHeadline}
+                  </div>
+                  <div class="font-editorial text-xl font-bold mt-0.5">${appt.ref} • ${appt.patientName}</div>
+                </div>
+              </div>
+
+              <span class="px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${badgeClass}">
+                ${isAccepted ? (isAm ? 'ተረጋግጧል' : 'Accepted') : isCompleted ? (isAm ? 'ተጠናቋል' : 'Completed') : (isAm ? 'በመጠባበቅ ላይ' : 'Pending')}
+              </span>
+            </div>
+
+            <div class="p-4 rounded-xl text-xs sm:text-sm leading-relaxed ${isAccepted ? 'bg-emerald-500/10 text-emerald-950 dark:text-emerald-200 border border-emerald-500/30 font-medium' : 'bg-[#FAF9F6] dark:bg-[#0B1110] text-[#4A5568] dark:text-[#B8C2BF] border hairline-border'}">
+              ${statusBody}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
+              <div>
+                <div class="text-[#718096] dark:text-[#82918D]">${isAm ? 'የሕክምና ክፍል' : 'Department'}</div>
+                <div class="font-semibold mt-0.5">${appt.department}</div>
+              </div>
+              <div>
+                <div class="text-[#718096] dark:text-[#82918D]">${isAm ? 'ሐኪም' : 'Attending Physician'}</div>
+                <div class="font-semibold mt-0.5">${appt.doctor}</div>
+              </div>
+              <div>
+                <div class="text-[#718096] dark:text-[#82918D]">${isAm ? 'ቀን እና ስልክ' : 'Date & Phone'}</div>
+                <div class="font-semibold mt-0.5">${appt.date} • ${appt.phone}</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t hairline-border">
+              <button
+                type="button"
+                onclick="closeNotificationsPage(); openBookingDrawer(); openSpecificPassCard('${appt.ref}');"
+                class="px-4 py-2.5 rounded-full bg-[#0F3D3E] dark:bg-[#C9AE74] text-[#FAF9F6] dark:text-[#0B1110] text-xs font-bold uppercase tracking-wider cursor-pointer"
+              >
+                ${isAm ? 'የቀጠሮ ካርድ ክፈት' : 'View Digital Pass'}
+              </button>
+              <a
+                href="${waHref}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2.5 rounded-full border hairline-border hover:border-[#0F3D3E] text-xs font-semibold"
+              >
+                WhatsApp →
+              </a>
+              <a
+                href="${smsHref}"
+                class="px-4 py-2.5 rounded-full border hairline-border hover:border-[#0F3D3E] text-xs font-semibold"
+              >
+                SMS
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Outside click & Escape key handlers
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('stUraelControlsWrapper');
+      if (wrap && !wrap.contains(e.target)) {
+        closeControlsMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeControlsMenu();
+        closeBookingDrawer();
+      }
+    });
+
+    // Live cross-tab & cross-file sync with manager.html
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEYS.appointments) {
+        checkAndNotifyAcceptedPasses();
+      } else if (e.key === STORAGE_KEYS.doctors) {
+        loadDoctorsFromStorage();
+        renderDoctorsRoster();
+      } else if (e.key === STORAGE_KEYS.reviews || e.key === STORAGE_KEYS.removedCoreReviews) {
+        loadReviewsFromStorage();
+        renderPublicReviews();
+      } else if (
+        e.key === STORAGE_KEYS.announcement ||
+        e.key === STORAGE_KEYS.stats ||
+        e.key === STORAGE_KEYS.siteContent
+      ) {
+        applySavedClinicSettings();
+        renderFacilityGallery();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('st_urael_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+        if (localStorage.getItem('st_urael_time_12h') === '1') {
+          state.use12Hour = true;
+        }
+      } catch (e) {}
+
+      detectAndApplyViewportMode();
+      window.addEventListener('resize', detectAndApplyViewportMode, { passive: true });
+      window.addEventListener('orientationchange', detectAndApplyViewportMode, { passive: true });
+
+      initStickyHeaderScroll();
+      syncControlsUI();
+      updateEatClock();
+      setInterval(updateEatClock, 15000);
+
+      loadDoctorsFromStorage();
+      loadReviewsFromStorage();
+      loadAppointmentsFromStorage();
+      applySavedClinicSettings();
+
+      renderFacilityGallery();
+      renderSpecialties();
+      renderDoctorsRoster();
+      renderPublicReviews();
+      checkAndNotifyAcceptedPasses();
+
+      // Pull updates from cloud sync if configured
+      pullCloudState();
+      setInterval(pullCloudState, 8000);
+
+      if (window.location.hash === '#notifications') {
+        openNotificationsPage();
+      }
+    });
+  </script>
+</body>
+</html>
